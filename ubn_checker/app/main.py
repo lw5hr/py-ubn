@@ -6,6 +6,8 @@ UBN Checker Application Entry Point
 
 This module serves as the main entry point for the UBN Checker application.
 It initializes the application, sets up the UI, and starts the main event loop.
+
+Author: LW5HR
 """
 
 import sys

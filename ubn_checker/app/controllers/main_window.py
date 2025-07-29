@@ -6,6 +6,8 @@ Main Window Controller
 
 This module defines the MainWindow class, which serves as the main controller for the UBN Checker application.
 It handles the interaction between the UI views and the data models.
+
+Author: LW5HR
 """
 
 import os

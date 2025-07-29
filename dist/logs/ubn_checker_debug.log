@@ -9,3 +9,14 @@
 2025-07-29 16:18:35,682 - UBNChecker - INFO - debug_config.py:138 - info() -   File Debug Mode: False
 2025-07-29 16:18:38,259 - UBNChecker - INFO - debug_config.py:138 - info() - Starting application event loop...
 2025-07-29 16:18:59,867 - UBNChecker - INFO - debug_config.py:138 - info() - Application exiting with code: 0
+2025-07-29 16:35:38,481 - UBNChecker - INFO - debug_config.py:138 - info() - UBN Checker application starting...
+2025-07-29 16:35:38,482 - UBNChecker - INFO - debug_config.py:138 - info() - Debug configuration updated:
+2025-07-29 16:35:38,482 - UBNChecker - INFO - debug_config.py:138 - info() -   Log Level: INFO
+2025-07-29 16:35:38,483 - UBNChecker - INFO - debug_config.py:138 - info() -   Console Level: INFO
+2025-07-29 16:35:38,483 - UBNChecker - INFO - debug_config.py:138 - info() -   File Level: DEBUG
+2025-07-29 16:35:38,484 - UBNChecker - INFO - debug_config.py:138 - info() -   Verbose Mode: False
+2025-07-29 16:35:38,484 - UBNChecker - INFO - debug_config.py:138 - info() -   Performance Mode: False
+2025-07-29 16:35:38,484 - UBNChecker - INFO - debug_config.py:138 - info() -   UI Debug Mode: False
+2025-07-29 16:35:38,484 - UBNChecker - INFO - debug_config.py:138 - info() -   File Debug Mode: False
+2025-07-29 16:35:40,959 - UBNChecker - INFO - debug_config.py:138 - info() - Starting application event loop...
+2025-07-29 16:35:49,238 - UBNChecker - INFO - debug_config.py:138 - info() - Application exiting with code: 0

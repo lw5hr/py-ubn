@@ -54,7 +54,3 @@ This error occurs when trying to run a script directly that uses relative import
 - Cross-check QSO data with error reports
 - Display statistics and visualizations of errors by operator
 - Display QSO distribution by operator
-
-## License
-
-© 2025 LW5HR

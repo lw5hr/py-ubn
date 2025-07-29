@@ -10,6 +10,8 @@ This module provides comprehensive debugging capabilities including:
 - Performance monitoring
 - Error tracking
 - Debug decorators for method calls
+
+Author: LW5HR
 """
 
 import logging

@@ -5,6 +5,8 @@
 QSO Model
 
 This module defines the Qso class, which represents a QSO (contact) in amateur radio.
+
+Author: LW5HR
 """
 
 from dataclasses import dataclass, field

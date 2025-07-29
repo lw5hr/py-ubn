@@ -3,6 +3,8 @@
 
 """
 Tests for the ADIF and UBN parsers.
+
+Author: LW5HR
 """
 
 import unittest

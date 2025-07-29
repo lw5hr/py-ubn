@@ -5,6 +5,8 @@
 Operator Error Statistics Model
 
 This module defines the OperatorErrorStats class, which represents the error statistics for an operator.
+
+Author: LW5HR
 """
 
 from dataclasses import dataclass, field

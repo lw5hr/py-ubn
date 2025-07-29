@@ -6,6 +6,8 @@ UBN Result Model
 
 This module defines the UbnResult class, which represents the results of analyzing a UBN file.
 UBN (Unique, Bad, NIL) is a format used in amateur radio contests to report errors in QSOs.
+
+Author: LW5HR
 """
 
 from dataclasses import dataclass, field

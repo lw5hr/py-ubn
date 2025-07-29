@@ -3,6 +3,8 @@
 
 """
 Tests for the UbnResult class.
+
+Author: LW5HR
 """
 
 import unittest

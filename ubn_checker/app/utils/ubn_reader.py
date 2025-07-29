@@ -6,6 +6,8 @@ UBN Reader
 
 This module defines the UbnReader class, which reads UBN files and analyzes QSOs for errors.
 UBN (Unique, Bad, NIL) is a format used in amateur radio contests to report errors in QSOs.
+
+Author: LW5HR
 """
 
 import os

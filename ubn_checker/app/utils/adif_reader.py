@@ -6,6 +6,8 @@ ADIF Reader
 
 This module defines the AdifReader class, which reads ADIF files and creates a list of Qso objects.
 ADIF (Amateur Data Interchange Format) is a standard format for exchanging amateur radio contact information.
+
+Author: LW5HR
 """
 
 import os

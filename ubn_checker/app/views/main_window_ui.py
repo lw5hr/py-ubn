@@ -6,6 +6,8 @@ Main Window UI
 
 This module defines the MainWindowUI class, which creates and manages the UI elements
 for the main window of the UBN Checker application.
+
+Author: LW5HR
 """
 
 from PyQt6.QtWidgets import (

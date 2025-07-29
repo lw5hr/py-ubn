@@ -3,6 +3,8 @@
 
 """
 Tests for the Qso class.
+
+Author: LW5HR
 """
 
 import unittest

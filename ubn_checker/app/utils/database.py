@@ -6,6 +6,8 @@ Database Utilities
 
 This module provides database integration using SQLAlchemy.
 It defines the database models and provides functions for database operations.
+
+Author: LW5HR
 """
 
 import os

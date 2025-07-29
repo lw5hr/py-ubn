@@ -6,6 +6,8 @@ ADIF Parser
 
 This module defines the AdifParser class, which parses ADIF records and creates Qso objects.
 ADIF (Amateur Data Interchange Format) is a standard format for exchanging amateur radio contact information.
+
+Author: LW5HR
 """
 
 import re
