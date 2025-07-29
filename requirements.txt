@@ -1,0 +1,51 @@
+# UBN Checker Python Migration Requirements
+# This file lists all the Python dependencies needed to migrate the UBN Checker application from Java to Python
+
+# UI Framework (replaces JavaFX)
+PyQt6==6.4.2                # Modern Qt bindings for Python with good UI designer tools
+PyQt6-tools==6.4.2.3.3      # Includes Qt Designer for UI design
+
+# Data Processing (replaces OpenCSV, StreamEx)
+pandas==2.1.1               # Powerful data manipulation and analysis library
+numpy==1.26.0               # Numerical computing library, dependency for pandas and matplotlib
+
+# Data Visualization (replaces JFreeChart)
+matplotlib==3.8.0           # Comprehensive library for creating static, animated, and interactive visualizations
+plotly==5.17.0              # Interactive visualization library (optional for more advanced visualizations)
+
+# Database (replaces Hibernate, H2)
+SQLAlchemy==2.0.21          # SQL toolkit and Object-Relational Mapping (ORM) library
+sqlite3-api==2.0.4          # SQLite database interface (included in Python standard library, but this provides additional features)
+
+# PDF Generation (replaces PDFBox)
+reportlab==4.0.4            # PDF generation library
+PyPDF2==3.0.1               # PDF manipulation library
+
+# Dependency Injection (replaces OpenWebBeans, DeltaSpike)
+dependency-injector==4.41.0 # Dependency injection framework for Python
+
+# Logging (replaces SLF4J)
+# Python's built-in logging module is sufficient, but you can use these for enhanced functionality
+rich==13.5.3                # Rich text and beautiful formatting in the terminal
+loguru==0.7.2               # Library for simplified and pretty logging
+
+# Data Modeling (for cleaner model definitions)
+pydantic==2.4.2             # Data validation and settings management using Python type hints
+dataclasses-json==0.6.1     # Easily convert dataclasses to and from JSON
+
+# Testing (replaces JUnit)
+pytest==7.4.2               # Testing framework
+pytest-qt==4.2.0            # pytest support for PyQt
+
+# Packaging (for creating standalone executables)
+pyinstaller==6.0.0          # Freezes Python applications into stand-alone executables
+
+# Development Tools
+black==23.9.1               # Code formatter
+isort==5.12.0               # Import sorter
+mypy==1.5.1                 # Static type checker
+flake8==6.1.0               # Linter
+
+# Additional utilities
+python-dateutil==2.8.2      # Extensions to the standard datetime module
+tqdm==4.66.1                # Fast, extensible progress bar for loops and CLI

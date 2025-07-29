@@ -1,0 +1,42 @@
+Contest:     2025 CQ WPX SSB CONTEST
+Call:        LP1H
+Operators:   LU1FP LU2NI LU3HY LU5DX LU5HM LU8EOT LW5HR
+Category:    Multi-Multi
+Processed:   2025-06-12 15:46:30
+
+Thank you for submitting a log for the 2025 CQ WPX SSB Contest.
+Your log checking report is below. We believe it is helpful for participants
+to receive information on how their log was scored.
+
+Log checking statistics:
+8,474 Logs
+2,998,033 QSOs
+55,319 Different calls claimed
+208 Countries
+
+************************* Not In Log *************************
+28465 PH 2025-03-29 0009 LP1H    042   BG3LGO  003
+21326 PH 2025-03-29 0024 LP1H    068   WB8BZK  016
+14222 PH 2025-03-29 0038 LP1H    086   WD5ENH  018
+7140 PH 2025-03-29 0136 LP1H    028   PY1KW   017
+21305 PH 2025-03-29 0647 LP1H    621   VR2XAB  024
+28000 PH 2025-03-29 1254 LP1H    727   VK4A   1172
+28478 PH 2025-03-29 1940 LP1H   1297   VE7NY   162
+
+*********************** Incorrect Call ***********************
+14222 PH 2025-03-29 0001 LP1H    006   KG4USM  001  correct KG4USN
+28465 PH 2025-03-29 0003 LP1H    020   KK0H    004  correct KK0N
+21326 PH 2025-03-29 0004 LP1H    016   W2YDJ   001  correct W2GDJ
+21326 PH 2025-03-29 0012 LP1H    036   WG2J    014  correct WG3J
+14222 PH 2025-03-29 0021 LP1H    049   RA3QD   008  correct RA0QD
+21326 PH 2025-03-29 0023 LP1H    064   NY5DX   008  correct NY6DX
+7140 PH 2025-03-29 0046 LP1H    017   PY1KO   015  correct PY1KW
+
+*************** Incorrect Exchange Information ***************
+14222 PH 2025-03-29 0010 LP1H    024   CQ9A    012  correct    52
+7194 PH 2025-03-29 0034 LP1H    010   LZ5W    010  incorrect exchange
+14222 PH 2025-03-29 0042 LP1H    093   IQ5PJ   010  correct    20
+14222 PH 2025-03-29 0042 LP1H    094   AD2P    062  correct    52
+21326 PH 2025-03-29 0049 LP1H    119   AB1JV   007  correct    27
+28465 PH 2025-03-29 0052 LP1H    166   JJ1VRO  020  correct    27
+28465 PH 2025-03-29 0055 LP1H    180   KB4TLH  111  incorrect exchange
