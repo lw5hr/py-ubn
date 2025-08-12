@@ -93,15 +93,18 @@ class UbnResult:
         """
         for operator, total in self.total_by_op.items():
             if total > 0:
-                nil = self.nil_by_op.get(operator, 0)
-                bad = self.bad_exchange_by_op.get(operator, 0)
-                unique = self.unique_by_op.get(operator, 0)
-                errors = nil + bad + unique
-                self.error_percentage_by_op[operator] = (errors / total) * 100
-                
-                # Update operator stats
+                # Use the total_errors from operator_stats instead of recalculating
                 if operator in self.operator_stats:
+                    errors = self.operator_stats[operator].total_errors
+                    self.error_percentage_by_op[operator] = (errors / total) * 100
                     self.operator_stats[operator].error_percentage = (errors / total) * 100
+                else:
+                    # Fallback to calculating from individual error types if operator_stats is missing
+                    nil = self.nil_by_op.get(operator, 0)
+                    bad = self.bad_exchange_by_op.get(operator, 0)
+                    unique = self.unique_by_op.get(operator, 0)
+                    errors = nil + bad + unique
+                    self.error_percentage_by_op[operator] = (errors / total) * 100
                     
     def _update_operator_stats(self, operator: str, error_type: str) -> None:
         """

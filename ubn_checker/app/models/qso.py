@@ -54,6 +54,7 @@ class Qso:
     qth_locator: Optional[str] = None
     contest_id: Optional[str] = None
     worked_also: List["Qso"] = field(default_factory=list)
+    freq: Optional[str] = None
     
     def add_worked_also(self, qso: "Qso") -> None:
         """

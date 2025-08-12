@@ -15,28 +15,33 @@ Log checking statistics:
 208 Countries
 
 ************************* Not In Log *************************
-28465 PH 2025-03-29 0009 LP1H    042   BG3LGO  003
-21326 PH 2025-03-29 0024 LP1H    068   WB8BZK  016
-14222 PH 2025-03-29 0038 LP1H    086   WD5ENH  018
-7140 PH 2025-03-29 0136 LP1H    028   PY1KW   017
-21305 PH 2025-03-29 0647 LP1H    621   VR2XAB  024
-28000 PH 2025-03-29 1254 LP1H    727   VK4A   1172
-28478 PH 2025-03-29 1940 LP1H   1297   VE7NY   162
+14222 PH 2025-03-29 0001 LP1H    006   W1ABC   001
+21326 PH 2025-03-29 0004 LP1H    016   W2DEF   002
+14222 PH 2025-03-29 0007 LP1H    036   W3GHI   003
 
 *********************** Incorrect Call ***********************
-14222 PH 2025-03-29 0001 LP1H    006   KG4USM  001  correct KG4USN
-28465 PH 2025-03-29 0003 LP1H    020   KK0H    004  correct KK0N
-21326 PH 2025-03-29 0004 LP1H    016   W2YDJ   001  correct W2GDJ
-21326 PH 2025-03-29 0012 LP1H    036   WG2J    014  correct WG3J
-14222 PH 2025-03-29 0021 LP1H    049   RA3QD   008  correct RA0QD
-21326 PH 2025-03-29 0023 LP1H    064   NY5DX   008  correct NY6DX
-7140 PH 2025-03-29 0046 LP1H    017   PY1KO   015  correct PY1KW
+14222 PH 2025-03-29 0010 LP1H    020   W4JKL   004  correct W4JKM
+21326 PH 2025-03-29 0013 LP1H    049   W5MNO   005  correct W5MNP
+14222 PH 2025-03-29 0016 LP1H    064   W6PQR   006  correct W6PQS
 
 *************** Incorrect Exchange Information ***************
-14222 PH 2025-03-29 0010 LP1H    024   CQ9A    012  correct    52
-7194 PH 2025-03-29 0034 LP1H    010   LZ5W    010  incorrect exchange
-14222 PH 2025-03-29 0042 LP1H    093   IQ5PJ   010  correct    20
-14222 PH 2025-03-29 0042 LP1H    094   AD2P    062  correct    52
-21326 PH 2025-03-29 0049 LP1H    119   AB1JV   007  correct    27
-28465 PH 2025-03-29 0052 LP1H    166   JJ1VRO  020  correct    27
-28465 PH 2025-03-29 0055 LP1H    180   KB4TLH  111  incorrect exchange
+14222 PH 2025-03-29 0019 LP1H    024   W7STU   007  correct 008
+21326 PH 2025-03-29 0022 LP1H    093   W8VWX   009  correct 010
+
+************************** Summary ***************************
+21 Raw    QSO before checking (does not include duplicates or missing exchanges)
+21 Final  QSO after  checking reductions
+63 Raw    QSO points
+63 Final  QSO points
+21 Raw    mults
+21 Final  mults
+1323 Raw    score
+1323 Final  score
+0.0% error rate based on raw and final qso counts
+0.0% score reduction
+3  (14.3%) not in log
+3  (14.3%) incorrect calls
+2  (9.5%) incorrect exchanges
+0  (0.0%) missing exchanges
+0  (0.0%) duplicates removed
+0  (0.0%) calls unique to this log only (not removed)

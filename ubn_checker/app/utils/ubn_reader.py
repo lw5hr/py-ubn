@@ -12,10 +12,11 @@ Author: LW5HR
 
 import os
 import re
-from typing import List, Dict, Set, Optional
+from typing import List, Dict, Set, Optional, Tuple
 
 from ..models.qso import Qso
 from ..models.ubn_result import UbnResult
+from ..models.ubn_summary import UbnSummary
 
 class UbnReader:
     """
@@ -34,12 +35,164 @@ class UbnReader:
         # Patterns to extract operator information
         self.operators_pattern = re.compile(r'Operators:\s+(.*)')
         
+        # Summary section patterns - Updated to match exact UBN format
+        self.summary_patterns = {
+            'raw_qso': re.compile(r'\s*(\d+)\s+Raw\s+QSO\s+before\s+checking'),
+            'final_qso': re.compile(r'\s*(\d+)\s+Final\s+QSO\s+after\s+checking'),
+            'raw_qso_points': re.compile(r'\s*(\d+)\s+Raw\s+QSO\s+points'),
+            'final_qso_points': re.compile(r'\s*(\d+)\s+Final\s+QSO\s+points'),
+            'raw_mults': re.compile(r'\s*(\d+)\s+Raw\s+mults'),
+            'final_mults': re.compile(r'\s*(\d+)\s+Final\s+mults'),
+            'raw_score': re.compile(r'\s*(\d+)\s+Raw\s+score'),
+            'final_score': re.compile(r'\s*(\d+)\s+Final\s+score'),
+            'error_rate': re.compile(r'\s*(\d+\.?\d*)\%\s+error\s+rate'),
+            'score_reduction': re.compile(r'\s*(\d+\.?\d*)\%\s+score\s+reduction'),
+            'not_in_log': re.compile(r'\s*(\d+)\s+\([^)]*\)\s+not\s+in\s+log'),
+            'incorrect_calls': re.compile(r'\s*(\d+)\s+\([^)]*\)\s+incorrect\s+calls'),
+            'incorrect_exchanges': re.compile(r'\s*(\d+)\s+\([^)]*\)\s+incorrect\s+exchanges'),
+            'missing_exchanges': re.compile(r'\s*(\d+)\s+\([^)]*\)\s+missing\s+exchanges'),
+            'duplicates_removed': re.compile(r'\s*(\d+)\s+\([^)]*\)\s+duplicates\s+removed'),
+            'calls_unique': re.compile(r'\s*(\d+)\s+\([^)]*\)\s+calls\s+unique')
+        }
+
         # Section markers
         self.nil_section = "Not In Log"
         self.incorrect_call_section = "Incorrect Call"
         self.incorrect_exchange_section = "Incorrect Exchange Information"
         
-    def read_ubn_file(self, file_path: str, qsos: List[Qso]) -> UbnResult:
+    def parse_summary_section(self, file_path: str) -> UbnSummary:
+        """
+        Parse the summary section of a UBN file.
+
+        Args:
+            file_path: Path to the UBN file
+
+        Returns:
+            UbnSummary object with parsed statistics
+        """
+        summary = UbnSummary()
+
+        try:
+            with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
+                content = file.read()
+
+            print(f"DEBUG: Parsing UBN file: {file_path}")
+            print(f"DEBUG: File size: {len(content)} characters")
+
+            # Find summary section - look for various possible markers
+            summary_markers = [
+                'Summary', 'SUMMARY', '*** Summary ***', '**** Summary ****',
+                '************************** Summary ***************************',
+                'RESULTS SUMMARY', 'Contest Summary', 'Final Summary',
+                'Raw QSO', 'Final QSO'  # Look for these key indicators
+            ]
+
+            summary_start = -1
+            found_marker = None
+
+            for marker in summary_markers:
+                summary_start = content.find(marker)
+                if summary_start != -1:
+                    found_marker = marker
+                    print(f"DEBUG: Found summary marker '{marker}' at position {summary_start}")
+                    break
+
+            if summary_start == -1:
+                print("DEBUG: No summary section found, trying to parse entire file")
+                summary_section = content
+            else:
+                # Extract summary section (look for next major section or end of file)
+                summary_section = content[summary_start:summary_start + 5000]
+                print(f"DEBUG: Extracted summary section ({len(summary_section)} chars)")
+
+            # More flexible patterns that can handle various UBN formats
+            flexible_patterns = {
+                'raw_qso': [
+                    re.compile(r'(\d+)\s+Raw\s+QSO', re.IGNORECASE),
+                    re.compile(r'Raw\s+QSO[:\s]+(\d+)', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+raw\s+qso', re.IGNORECASE)
+                ],
+                'final_qso': [
+                    re.compile(r'(\d+)\s+Final\s+QSO', re.IGNORECASE),
+                    re.compile(r'Final\s+QSO[:\s]+(\d+)', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+final\s+qso', re.IGNORECASE)
+                ],
+                'raw_score': [
+                    re.compile(r'(\d+)\s+Raw\s+score', re.IGNORECASE),
+                    re.compile(r'Raw\s+score[:\s]+(\d+)', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+raw\s+score', re.IGNORECASE)
+                ],
+                'final_score': [
+                    re.compile(r'(\d+)\s+Final\s+score', re.IGNORECASE),
+                    re.compile(r'Final\s+score[:\s]+(\d+)', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+final\s+score', re.IGNORECASE)
+                ],
+                'error_rate': [
+                    re.compile(r'(\d+\.?\d*)\%?\s+error\s+rate', re.IGNORECASE),
+                    re.compile(r'error\s+rate[:\s]+(\d+\.?\d*)\%?', re.IGNORECASE)
+                ],
+                'not_in_log': [
+                    re.compile(r'(\d+)\s+\([^)]*\)\s+not\s+in\s+log', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+not\s+in\s+log', re.IGNORECASE),
+                    re.compile(r'not\s+in\s+log[:\s]+(\d+)', re.IGNORECASE)
+                ],
+                'incorrect_calls': [
+                    re.compile(r'(\d+)\s+\([^)]*\)\s+incorrect\s+calls?', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+incorrect\s+calls?', re.IGNORECASE),
+                    re.compile(r'incorrect\s+calls?[:\s]+(\d+)', re.IGNORECASE)
+                ],
+                'incorrect_exchanges': [
+                    re.compile(r'(\d+)\s+\([^)]*\)\s+incorrect\s+exchanges?', re.IGNORECASE),
+                    re.compile(r'(\d+)\s+incorrect\s+exchanges?', re.IGNORECASE),
+                    re.compile(r'incorrect\s+exchanges?[:\s]+(\d+)', re.IGNORECASE)
+                ]
+            }
+
+            # Parse each field with multiple pattern attempts
+            fields_found = 0
+            for field, patterns in flexible_patterns.items():
+                found = False
+                for pattern in patterns:
+                    match = pattern.search(summary_section)
+                    if match:
+                        try:
+                            value = match.group(1)
+                            if field in ['error_rate', 'score_reduction']:
+                                setattr(summary, field, float(value))
+                            else:
+                                setattr(summary, field, int(value))
+                            print(f"DEBUG: Found {field} = {value}")
+                            fields_found += 1
+                            found = True
+                            break
+                        except (ValueError, IndexError) as e:
+                            print(f"DEBUG: Error parsing {field}: {e}")
+                            continue
+
+                if not found:
+                    print(f"DEBUG: Could not find {field}")
+
+            print(f"DEBUG: Total fields found: {fields_found}")
+
+            # If we found very few fields, try to extract any numbers from the file
+            if fields_found < 3:
+                print("DEBUG: Few fields found, attempting fallback parsing")
+                lines = summary_section.split('\n')
+                for line in lines:
+                    line = line.strip()
+                    if 'qso' in line.lower() and any(char.isdigit() for char in line):
+                        print(f"DEBUG: Potential QSO line: {line}")
+                    if 'error' in line.lower() and any(char.isdigit() for char in line):
+                        print(f"DEBUG: Potential error line: {line}")
+
+        except Exception as e:
+            print(f"Error parsing summary section: {e}")
+            import traceback
+            traceback.print_exc()
+
+        return summary
+
+    def read_ubn_file(self, file_path: str, qsos: List[Qso]) -> Tuple[UbnResult, UbnSummary]:
         """
         Read a UBN file and analyze QSOs for errors.
         
@@ -48,10 +201,11 @@ class UbnReader:
             qsos: The list of QSOs to analyze
             
         Returns:
-            A UbnResult object with the analysis results
+            A tuple of (UbnResult object with analysis results, UbnSummary with file statistics)
         """
         result = UbnResult()
-        
+        summary = self.parse_summary_section(file_path)
+
         # Create a dictionary of QSOs by callsign for faster lookup
         qso_dict = {}
         for qso in qsos:
@@ -63,7 +217,7 @@ class UbnReader:
             result.add_qso(qso.operator)
         
         try:
-            with open(file_path, 'r') as file:
+            with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
                 current_section = None
                 operators = []
                 
@@ -78,7 +232,6 @@ class UbnReader:
                     operators_match = self.operators_pattern.match(line)
                     if operators_match:
                         operators = operators_match.group(1).split()
-                        print(f"Found operators: {operators}")
                         continue
                     
                     # Check for section headers
@@ -139,4 +292,4 @@ class UbnReader:
         # Calculate error percentages
         result.calculate_error_percentages()
         
-        return result
+        return result, summary
