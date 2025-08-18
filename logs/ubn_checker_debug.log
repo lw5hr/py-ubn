@@ -20,3 +20,801 @@
 2025-07-29 16:13:17,012 - UBNChecker - INFO - debug_config.py:138 - info() -   File Debug Mode: False
 2025-07-29 16:13:18,392 - UBNChecker - INFO - debug_config.py:138 - info() - Starting application event loop...
 2025-07-29 16:13:24,078 - UBNChecker - INFO - debug_config.py:138 - info() - Application exiting with code: 0
+2025-07-30 10:03:59,869 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 10:03:59,871 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 10:03:59,872 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 10:03:59,872 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 10:03:59,872 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 10:03:59,873 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 10:03:59,873 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 10:03:59,873 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 10:03:59,873 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 10:04:00,526 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 10:33:02,366 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 10:33:02,369 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 10:33:02,369 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 10:33:02,369 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 10:33:02,369 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 10:33:02,370 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 10:33:02,370 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 10:33:02,370 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 10:33:02,370 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 10:33:02,951 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 10:34:07,576 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 10:36:27,866 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 10:36:27,867 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 10:36:27,867 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 10:36:27,867 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 10:36:27,868 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 10:36:27,868 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 10:36:27,869 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 10:36:27,869 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 10:36:27,869 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 10:36:28,443 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 10:39:21,505 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 10:57:47,793 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 10:57:47,794 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 10:57:47,796 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 10:57:48,392 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 10:59:22,554 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 11:09:10,286 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:09:10,288 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:09:10,288 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:09:10,288 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:09:10,289 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:09:10,289 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:09:10,290 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:09:10,290 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:09:10,290 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:09:10,838 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 11:13:55,583 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:13:55,584 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:13:55,584 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:13:55,584 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:13:55,590 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:13:55,590 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:13:55,590 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:13:55,590 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:13:55,590 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:13:56,149 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 11:15:53,180 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 11:19:29,850 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:19:29,851 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:19:29,851 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:19:29,852 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:19:29,852 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:19:29,852 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:19:29,852 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:19:29,852 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:19:29,852 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:19:30,476 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 11:20:49,671 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 11:26:04,800 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:26:04,802 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:26:04,802 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:26:04,803 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:26:04,803 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:26:04,803 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:26:04,803 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:26:04,803 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:26:04,804 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:26:05,571 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 11:26:21,846 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:26:21,847 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:26:21,847 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:26:21,847 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:26:21,848 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:26:21,848 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:26:21,848 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:26:21,848 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:26:21,848 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:26:22,476 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 11:27:11,767 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 11:55:40,788 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:55:40,792 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:55:40,792 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:55:40,793 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:55:40,795 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:55:40,801 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:55:40,801 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:55:40,802 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:55:40,802 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:55:42,618 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 11:56:16,413 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 11:59:08,922 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 11:59:08,924 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 11:59:08,924 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 11:59:08,924 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 11:59:08,925 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 11:59:08,925 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 11:59:08,925 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 11:59:08,925 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 11:59:08,925 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 11:59:09,587 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 12:00:30,869 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 12:00:52,695 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 12:00:52,696 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 12:00:52,696 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 12:00:52,696 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 12:00:52,696 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 12:00:52,696 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 12:00:52,697 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 12:00:52,697 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 12:00:52,697 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 12:00:53,284 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 12:05:34,660 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 12:08:12,777 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 12:08:12,779 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 12:08:12,779 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 12:08:12,779 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 12:08:12,779 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 12:08:12,781 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 12:08:12,781 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 12:08:12,781 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 12:08:12,781 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 12:08:13,307 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 12:09:01,343 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 14:36:46,210 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 14:36:46,210 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 14:36:46,211 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 14:36:46,211 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 14:36:46,211 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 14:36:46,212 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 14:36:46,212 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 14:36:46,212 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 14:36:46,212 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 14:36:48,763 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 14:37:19,411 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 14:47:43,536 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 14:47:43,538 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 14:47:43,538 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 14:47:43,538 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 14:47:43,539 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 14:47:43,539 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 14:47:43,539 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 14:47:43,539 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 14:47:43,539 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 14:47:44,423 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 14:48:24,433 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 14:50:46,294 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 14:50:46,295 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 14:50:46,296 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 14:50:47,568 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-30 14:50:54,312 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-07-30 15:32:55,832 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-30 15:32:55,833 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-30 15:32:55,834 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-30 15:32:55,834 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-30 15:32:55,834 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-30 15:32:55,834 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-30 15:32:55,834 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-30 15:32:55,835 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-30 15:32:55,835 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-30 15:32:56,884 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-07-31 14:16:20,271 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-07-31 14:16:20,273 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-07-31 14:16:20,273 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-07-31 14:16:20,274 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-07-31 14:16:20,274 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-07-31 14:16:20,274 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-07-31 14:16:20,274 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-07-31 14:16:20,274 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-07-31 14:16:20,275 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-07-31 14:16:21,949 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 08:55:06,353 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 08:55:07,570 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 08:56:03,190 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 08:56:05,840 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 08:56:05,844 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 08:56:06,715 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 08:56:40,371 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 08:59:52,087 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 08:59:52,953 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 09:01:21,843 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:26:02,845 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:26:02,849 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:26:02,850 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:26:02,850 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:26:02,851 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:26:02,852 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:26:02,852 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:26:02,853 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:26:02,853 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:26:05,069 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:26:36,214 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:33:34,643 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:33:34,645 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:33:34,645 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:33:34,645 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:33:34,646 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:33:34,646 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:33:34,646 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:33:34,646 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:33:34,646 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:33:35,536 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:34:47,032 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:34:49,753 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:34:49,753 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:34:49,753 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:34:49,753 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:34:49,755 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:34:49,755 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:34:49,761 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:34:49,761 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:34:49,761 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:34:50,608 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:35:38,948 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:35:54,576 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:35:55,430 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:35:58,228 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:39:58,943 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:39:58,944 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:39:59,826 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:40:55,237 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:42:08,462 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:42:09,343 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:42:28,522 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:46:24,344 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:46:25,287 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 14:46:49,730 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 14:47:41,675 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 14:47:41,676 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 14:47:41,677 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 14:47:42,581 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 15:02:00,997 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 15:02:00,998 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 15:02:00,999 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 15:02:01,991 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 15:03:00,199 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 16:46:52,260 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 16:46:53,195 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 16:47:45,256 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 16:53:39,035 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 16:53:39,942 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 16:55:14,638 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 16:57:32,617 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 16:57:33,505 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 16:59:05,162 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 16:59:42,500 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 16:59:42,501 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 16:59:42,502 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 16:59:42,502 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 16:59:42,502 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 16:59:42,502 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 16:59:42,502 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 16:59:42,502 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 16:59:42,503 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 16:59:43,389 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 17:08:00,196 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 17:08:00,198 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 17:08:00,198 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 17:08:00,198 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 17:08:00,198 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 17:08:00,198 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 17:08:00,199 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 17:08:00,199 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 17:08:00,199 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 17:08:01,099 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 17:15:57,022 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 17:15:57,902 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 17:41:48,884 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 17:41:49,803 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 17:42:45,980 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-04 17:49:56,364 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 17:49:56,365 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 17:49:56,365 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 17:49:56,365 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 17:49:56,365 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 17:49:56,366 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 17:49:56,366 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 17:49:56,366 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 17:49:56,366 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 17:49:57,262 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 17:59:57,906 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 17:59:57,907 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 17:59:57,907 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 17:59:57,908 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 17:59:57,908 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 17:59:57,908 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 17:59:57,908 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 17:59:57,908 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 17:59:57,908 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 17:59:58,861 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 18:02:38,599 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 18:02:38,600 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 18:02:38,600 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 18:02:38,601 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 18:02:38,601 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 18:02:38,601 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 18:02:38,601 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 18:02:38,601 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 18:02:38,601 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 18:02:39,486 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-04 18:08:03,336 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-04 18:08:03,338 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-04 18:08:03,338 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-04 18:08:03,339 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-04 18:08:03,339 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-04 18:08:03,339 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-04 18:08:03,339 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-04 18:08:03,339 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-04 18:08:03,339 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-04 18:08:04,243 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-07 14:27:50,955 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-07 14:27:50,959 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-07 14:27:50,959 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-07 14:27:50,960 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-07 14:27:50,961 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-07 14:27:50,961 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-07 14:27:50,962 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-07 14:27:50,962 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-07 14:27:50,963 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-07 14:27:53,084 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-07 14:30:56,095 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-07 14:31:45,395 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-07 14:31:45,396 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-07 14:31:45,396 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-07 14:31:45,396 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-07 14:31:45,396 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-07 14:31:45,396 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-07 14:31:45,396 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-07 14:31:45,397 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-07 14:31:45,397 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-07 14:31:46,357 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-07 14:44:25,451 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-07 14:44:25,453 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-07 14:44:25,453 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-07 14:44:25,453 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-07 14:44:25,453 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-07 14:44:25,454 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-07 14:44:25,454 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-07 14:44:25,454 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-07 14:44:25,454 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-07 14:44:26,355 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-07 14:48:30,082 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-08 14:05:45,730 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:05:45,733 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:05:45,733 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:05:45,733 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:05:45,734 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:05:45,734 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:05:45,734 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:05:45,734 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:05:45,735 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:05:48,392 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-08 14:06:25,539 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-08 14:10:01,595 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:10:01,597 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:10:01,597 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:10:01,597 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:10:01,598 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:10:01,598 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:10:01,598 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:10:01,598 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:10:01,598 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:10:02,632 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-08 14:11:11,161 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-08 14:13:13,180 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:13:13,181 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:13:13,212 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: expected 'except' or 'finally' block (ubn_reader.py, line 452)
+2025-08-08 14:13:13,216 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\__init__.py", line 15, in <module>
+    from .parsers import AdifParser, AdifReader, UbnReader
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\parsers\__init__.py", line 16, in <module>
+    from .ubn_reader import UbnReader
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\parsers\ubn_reader.py", line 452
+    
+    ^
+SyntaxError: expected 'except' or 'finally' block
+
+2025-08-08 14:13:29,290 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:13:29,290 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:13:29,290 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:13:29,290 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:13:29,290 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:13:29,290 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:13:29,292 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:13:29,292 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:13:29,292 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:13:29,314 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: expected 'except' or 'finally' block (ubn_reader.py, line 452)
+2025-08-08 14:13:29,323 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\__init__.py", line 15, in <module>
+    from .parsers import AdifParser, AdifReader, UbnReader
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\parsers\__init__.py", line 16, in <module>
+    from .ubn_reader import UbnReader
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\parsers\ubn_reader.py", line 452
+    
+    ^
+SyntaxError: expected 'except' or 'finally' block
+
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:15:03,428 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:15:04,348 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-08 14:15:27,399 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-08 14:15:36,552 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:15:36,555 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:15:37,481 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-08 14:15:52,561 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-08 14:18:19,450 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-08 14:18:19,459 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-08 14:18:20,336 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-08 14:18:34,732 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-12 14:13:04,414 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-12 14:13:04,417 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-12 14:13:04,417 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-12 14:13:04,418 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-12 14:13:04,418 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-12 14:13:04,418 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-12 14:13:04,419 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-12 14:13:04,419 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-12 14:13:04,419 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-12 14:13:06,241 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-12 14:14:29,279 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-12 14:20:39,565 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-12 14:20:39,567 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-12 14:20:39,567 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-12 14:20:39,567 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-12 14:20:39,567 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-12 14:20:39,567 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-12 14:20:39,567 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-12 14:20:39,568 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-12 14:20:39,568 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-12 14:20:40,490 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-12 14:21:09,902 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-12 14:22:22,575 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-12 14:22:22,579 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-12 14:22:23,476 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-12 14:23:17,357 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-12 14:26:24,755 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-12 14:26:25,668 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-12 14:27:42,989 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-14 15:26:49,016 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-14 15:26:49,018 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-14 15:26:49,018 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-14 15:26:49,018 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-14 15:26:49,019 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-14 15:26:49,019 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-14 15:26:49,019 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-14 15:26:49,019 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-14 15:26:49,020 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-14 15:26:51,183 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: unterminated triple-quoted string literal (detected at line 654) (main_window_ui.py, line 454)
+2025-08-14 15:26:51,187 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\__init__.py", line 14, in <module>
+    from .main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\main_window.py", line 31, in <module>
+    from ..views.main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\__init__.py", line 14, in <module>
+    from .main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\main_window_ui.py", line 454
+    """
+    ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 654)
+
+2025-08-18 14:15:52,650 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 14:15:52,652 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 14:15:52,652 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 14:15:52,652 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 14:15:52,652 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 14:15:52,652 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 14:15:52,652 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 14:15:52,653 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 14:15:52,653 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 14:15:53,204 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: unterminated triple-quoted string literal (detected at line 654) (main_window_ui.py, line 454)
+2025-08-18 14:15:53,208 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\__init__.py", line 14, in <module>
+    from .main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\main_window.py", line 31, in <module>
+    from ..views.main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\__init__.py", line 14, in <module>
+    from .main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\main_window_ui.py", line 454
+    """
+    ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 654)
+
+2025-08-18 14:16:19,917 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 14:16:19,918 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 14:16:19,918 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 14:16:19,920 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 14:16:19,920 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 14:16:19,920 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 14:16:19,920 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 14:16:19,920 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 14:16:19,920 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 14:16:20,319 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: unterminated triple-quoted string literal (detected at line 654) (main_window_ui.py, line 454)
+2025-08-18 14:16:20,323 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\__init__.py", line 14, in <module>
+    from .main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\main_window.py", line 31, in <module>
+    from ..views.main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\__init__.py", line 14, in <module>
+    from .main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\main_window_ui.py", line 454
+    """
+    ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 654)
+
+2025-08-18 14:17:49,123 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 14:17:49,124 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 14:17:49,124 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 14:17:49,124 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 14:17:49,125 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 14:17:49,125 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 14:17:49,125 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 14:17:49,125 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 14:17:49,125 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 14:17:49,563 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: invalid syntax (main_window_ui.py, line 496)
+2025-08-18 14:17:49,569 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\__init__.py", line 14, in <module>
+    from .main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\main_window.py", line 31, in <module>
+    from ..views.main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\__init__.py", line 14, in <module>
+    from .main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\main_window_ui.py", line 496
+    operator_stats: Dictionary mapping operators to their statistics
+                               ^^^^^^^
+SyntaxError: invalid syntax
+
+2025-08-18 14:17:59,654 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 14:17:59,655 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 14:17:59,656 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 14:18:00,057 - UBNChecker - ERROR - debug_config.py:148 - error() - Fatal error: invalid syntax (main_window_ui.py, line 496)
+2025-08-18 14:18:00,062 - UBNChecker - ERROR - debug_config.py:148 - error() - Traceback: Traceback (most recent call last):
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\main.py", line 75, in main
+    from app.controllers.main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\__init__.py", line 14, in <module>
+    from .main_window import MainWindow
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\controllers\main_window.py", line 31, in <module>
+    from ..views.main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\__init__.py", line 14, in <module>
+    from .main_window_ui import MainWindowUI
+  File "C:\Users\lw5hr\proyects\py-ubn\ubn_checker\app\views\main_window_ui.py", line 496
+    operator_stats: Dictionary mapping operators to their statistics
+                               ^^^^^^^
+SyntaxError: invalid syntax
+
+2025-08-18 14:22:37,867 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 14:22:37,868 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 14:22:37,869 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 14:22:37,869 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 14:22:37,869 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 14:22:37,869 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 14:22:37,869 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 14:22:37,870 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 14:22:37,870 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 14:22:38,858 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-18 14:23:15,649 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-18 16:53:39,878 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 16:53:39,883 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 16:53:39,884 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 16:53:39,885 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 16:53:39,885 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 16:53:39,886 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 16:53:39,886 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 16:53:39,887 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 16:53:39,887 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 16:53:42,650 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-18 16:57:45,583 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-18 17:06:00,243 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 17:06:00,244 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 17:06:00,244 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 17:06:00,245 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 17:06:00,245 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 17:06:00,245 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 17:06:00,245 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 17:06:00,246 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 17:06:00,246 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 17:06:01,222 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-18 17:09:09,083 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 17:09:09,084 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 17:09:09,084 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 17:09:09,084 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 17:09:09,085 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 17:09:09,085 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 17:09:09,085 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 17:09:09,085 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 17:09:09,085 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 17:09:10,018 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-18 17:10:36,395 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-18 17:11:57,390 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 17:11:57,393 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 17:11:57,393 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 17:11:57,393 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 17:11:57,393 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 17:11:57,394 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 17:11:57,394 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 17:11:57,394 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 17:11:57,394 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 17:11:58,361 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-18 17:13:25,254 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0
+2025-08-18 17:14:42,932 - UBNChecker - INFO - debug_config.py:140 - info() - UBN Checker application starting...
+2025-08-18 17:14:42,934 - UBNChecker - INFO - debug_config.py:140 - info() - Debug configuration updated:
+2025-08-18 17:14:42,934 - UBNChecker - INFO - debug_config.py:140 - info() -   Log Level: INFO
+2025-08-18 17:14:42,934 - UBNChecker - INFO - debug_config.py:140 - info() -   Console Level: INFO
+2025-08-18 17:14:42,934 - UBNChecker - INFO - debug_config.py:140 - info() -   File Level: DEBUG
+2025-08-18 17:14:42,934 - UBNChecker - INFO - debug_config.py:140 - info() -   Verbose Mode: False
+2025-08-18 17:14:42,935 - UBNChecker - INFO - debug_config.py:140 - info() -   Performance Mode: False
+2025-08-18 17:14:42,935 - UBNChecker - INFO - debug_config.py:140 - info() -   UI Debug Mode: False
+2025-08-18 17:14:42,935 - UBNChecker - INFO - debug_config.py:140 - info() -   File Debug Mode: False
+2025-08-18 17:14:43,959 - UBNChecker - INFO - debug_config.py:140 - info() - Starting application event loop...
+2025-08-18 17:15:04,384 - UBNChecker - INFO - debug_config.py:140 - info() - Application exiting with code: 0

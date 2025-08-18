@@ -124,4 +124,9 @@ class UbnResult:
         elif error_type == "unique":
             self.operator_stats[operator].unique_errors += 1
             
-        self.operator_stats[operator].total_errors += 1
+        # Recalculate total errors to avoid double counting
+        self.operator_stats[operator].total_errors = (
+            self.operator_stats[operator].nil_errors +
+            self.operator_stats[operator].bad_exchange_errors +
+            self.operator_stats[operator].unique_errors
+        )

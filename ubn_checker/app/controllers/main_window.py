@@ -104,7 +104,7 @@ class MainWindow(QMainWindow):
         if file_path:
             try:
                 # Show loading indicator
-                self.ui.show_loading("Processing UBN file...")
+                self.ui.show_progress("Processing UBN file...")
 
                 # Force UI update to show the loading indicator
                 QApplication.processEvents()
@@ -130,7 +130,7 @@ class MainWindow(QMainWindow):
                 )
             finally:
                 # Always hide loading indicator
-                self.ui.hide_loading()
+                self.ui.hide_progress()
 
     def open_adif_file(self):
         """Open an ADIF file and process it."""
@@ -144,7 +144,7 @@ class MainWindow(QMainWindow):
         if file_path:
             try:
                 # Show loading indicator
-                self.ui.show_loading("Loading ADIF file...")
+                self.ui.show_progress("Loading ADIF file...")
 
                 # Force UI update to show the loading indicator
                 QApplication.processEvents()
@@ -161,7 +161,7 @@ class MainWindow(QMainWindow):
                 self.ui.lbl_current_file.setText(f"ADIF File: {os.path.basename(file_path)}")
                 
                 # Hide loading indicator
-                self.ui.hide_loading()
+                self.ui.hide_progress()
 
                 # Show success message
                 QMessageBox.information(
@@ -171,7 +171,7 @@ class MainWindow(QMainWindow):
                 )
             except Exception as e:
                 # Hide loading indicator on error
-                self.ui.hide_loading()
+                self.ui.hide_progress()
 
                 # Show error message
                 QMessageBox.critical(
@@ -253,6 +253,7 @@ class MainWindow(QMainWindow):
         
         print(f"DEBUG: Fixed QSO counts - {actual_qso_counts}")
     
+
     def update_ui_with_qsos(self, qsos):
         """Update the UI with the QSOs."""
         # Update QSO table
@@ -261,13 +262,10 @@ class MainWindow(QMainWindow):
         # Get QSOs by operator for pie chart
         operator_qsos = {}
         for qso in qsos:
-            if qso.operator not in operator_qsos:
-                from ..models.operator_error_stats import OperatorErrorStats
-                operator_qsos[qso.operator] = OperatorErrorStats(operator=qso.operator)
-            operator_qsos[qso.operator].total_qsos += 1
+            operator_qsos[qso.operator] = operator_qsos.get(qso.operator, 0) + 1
 
-        # Update summary pie chart with QSOs by operator
-        self.ui.update_pie_chart(operator_qsos)
+        # Update summary pie chart with QSOs by operator (show totals instead of percentages initially)
+        self.ui.update_pie_chart_with_totals(operator_qsos)
 
     def show_about_dialog(self):
         """Show the about dialog."""
@@ -633,7 +631,7 @@ class MainWindow(QMainWindow):
                 for call in sorted(self.ubn_result.invalid_calls):
                     invalid_calls_data.append([call])
                 
-                # Create invalid callsigns table
+                # Create invalid_calls table
                 invalid_calls_table = Table(invalid_calls_data, repeatRows=1)
                 invalid_calls_table.setStyle(TableStyle([
                     ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
@@ -677,3 +675,165 @@ class MainWindow(QMainWindow):
     def open_containing_folder(self):
         """Open the folder containing the last exported file."""
         open_containing_folder(self, self.last_exported_file)
+
+    def load_adif_file(self, file_path):
+        """Load an ADIF file and update the UI."""
+        try:
+            self.ui.show_progress("Loading ADIF file...", 10)
+
+            # Parse ADIF file
+            self.ui.show_progress("Parsing ADIF file...", 30)
+            self.qsos = self.adif_reader.read_file(file_path)
+
+            self.ui.show_progress("Processing QSOs...", 60)
+            print(f"Loaded {len(self.qsos)} QSOs from ADIF file")
+
+            # Update file label
+            self.ui.update_file_label(file_path)
+
+            # Update QSO table
+            self.ui.show_progress("Updating tables...", 80)
+            self.ui.update_qso_table(self.qsos)
+
+            # Count QSOs by operator and update pie chart with total counts
+            operator_qsos = {}
+            for qso in self.qsos:
+                operator_qsos[qso.operator] = operator_qsos.get(qso.operator, 0) + 1
+
+            self.ui.show_progress("Updating charts...", 90)
+            self.ui.update_pie_chart_with_totals(operator_qsos)
+
+            # Clear previous UBN data
+            self.clear_ubn_data()
+
+            self.ui.hide_progress()
+
+            QMessageBox.information(self.main_window, "Success",
+                                  f"Successfully loaded {len(self.qsos)} QSOs from ADIF file.")
+
+        except Exception as e:
+            self.ui.hide_progress()
+            print(f"Error loading ADIF file: {e}")
+            import traceback
+            traceback.print_exc()
+            QMessageBox.critical(self.main_window, "Error",
+                               f"Failed to load ADIF file: {str(e)}")
+
+    def load_ubn_file(self, file_path):
+        """Load a UBN file and analyze it against the loaded QSOs."""
+        if not self.qsos:
+            QMessageBox.warning(self.main_window, "Warning",
+                              "Please load an ADIF file first.")
+            return
+
+        try:
+            self.ui.show_progress("Loading UBN file...", 10)
+
+            # Parse UBN file
+            self.ui.show_progress("Parsing UBN file...", 30)
+            self.ubn_result, self.ubn_summary = self.ubn_reader.read_ubn_file(file_path, self.qsos)
+
+            self.ui.show_progress("Fixing QSO counts...", 50)
+            # Fix QSO counts to match actual ADIF data
+            self._fix_qso_counts()
+
+            self.ui.show_progress("Calculating error percentages...", 70)
+            # Calculate error percentages with fixed counts
+            self.ubn_result.calculate_error_percentages()
+
+            self.ui.show_progress("Updating display...", 90)
+            # Update UI with the results
+            self.update_summary_display()
+
+            self.ui.hide_progress()
+
+            QMessageBox.information(self.main_window, "Success",
+                                  f"Successfully loaded and analyzed UBN file.")
+
+        except Exception as e:
+            self.ui.hide_progress()
+            print(f"Error loading UBN file: {e}")
+            import traceback
+            traceback.print_exc()
+            QMessageBox.critical(self.main_window, "Error",
+                               f"Failed to load UBN file: {str(e)}")
+
+    def clear_ubn_data(self):
+        """Clear UBN analysis data and reset displays."""
+        self.ubn_result = None
+        self.ubn_summary = None
+
+        # Clear operator stats table
+        self.ui.table_operator_stats.setRowCount(0)
+
+        # Reset summary labels to default values
+        from ..models.ubn_summary import UbnSummary
+        empty_summary = UbnSummary()
+        self.ui.update_summary_labels(empty_summary)
+        self.ui.update_calculated_summary(0, 0, 0.0)
+
+        # Clear charts
+        self.clear_charts()
+
+    def clear_charts(self):
+        """Clear all charts in the visualization tab."""
+        # Clear pie chart
+        self.ui.summary_pie_figure.clear()
+        self.ui.summary_pie_canvas.draw()
+
+        # Clear bar chart
+        self.ui.bar_figure.clear()
+        self.ui.bar_canvas.draw()
+
+        # Clear invalid calls chart
+        self.ui.invalid_calls_figure.clear()
+        self.ui.invalid_calls_canvas.draw()
+
+        # Clear bad exchanges chart
+        self.ui.bad_exchanges_figure.clear()
+        self.ui.bad_exchanges_canvas.draw()
+
+    def update_summary_display(self):
+        """Update the summary display with UBN results."""
+        if not self.ubn_result:
+            return
+
+        # Update operator stats table
+        self.ui.update_operator_stats_table(self.ubn_result.operator_stats)
+
+        # Update UBN file summary if available
+        if self.ubn_summary:
+            print(f"DEBUG: UBN Summary found - Raw QSOs: {self.ubn_summary.raw_qso}, Final QSOs: {self.ubn_summary.final_qso}")
+            self.ui.update_summary_labels(self.ubn_summary)
+
+            # Use UBN file data if any values were parsed
+            if (self.ubn_summary.final_qso > 0 or self.ubn_summary.raw_qso > 0 or
+                self.ubn_summary.not_in_log > 0 or self.ubn_summary.incorrect_calls > 0):
+                # Use UBN file data
+                total_qsos = self.ubn_summary.final_qso if self.ubn_summary.final_qso > 0 else self.ubn_summary.raw_qso
+                total_errors = (self.ubn_summary.not_in_log +
+                              self.ubn_summary.incorrect_calls +
+                              self.ubn_summary.incorrect_exchanges)
+                error_percentage = self.ubn_summary.error_rate if self.ubn_summary.error_rate > 0 else ((total_errors / total_qsos * 100) if total_qsos > 0 else 0)
+                print(f"DEBUG: Using UBN data - QSOs: {total_qsos}, Errors: {total_errors}, Rate: {error_percentage}")
+            else:
+                # Fallback to our calculation
+                total_qsos = sum(self.ubn_result.total_by_op.values())
+                total_errors = sum(op_stats.total_errors for op_stats in self.ubn_result.operator_stats.values())
+                error_percentage = (total_errors / total_qsos * 100) if total_qsos > 0 else 0
+                print(f"DEBUG: Using calculated data - QSOs: {total_qsos}, Errors: {total_errors}")
+        else:
+            print("DEBUG: No UBN summary found, using calculated data")
+            # Fallback to our calculation
+            total_qsos = sum(self.ubn_result.total_by_op.values())
+            total_errors = sum(op_stats.total_errors for op_stats in self.ubn_result.operator_stats.values())
+            error_percentage = (total_errors / total_qsos * 100) if total_qsos > 0 else 0
+
+        # Update calculated summary
+        self.ui.update_calculated_summary(total_qsos, total_errors, error_percentage)
+
+        # Update charts
+        self.update_charts()
+
+        # Switch to the summary tab to show the UBN results
+        self.ui.tab_widget.setCurrentIndex(0)

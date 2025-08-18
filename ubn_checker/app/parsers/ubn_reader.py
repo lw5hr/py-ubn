@@ -372,21 +372,14 @@ class UbnReader:
                                 if not found_operator and qso_dict[call]:
                                     found_operator = qso_dict[call][0].operator
                                     print(f"DEBUG: Using first QSO operator {found_operator} for NIL QSO with call {call}")
-                            else:
-                                # Fallback: If exact callsign not found, assign to a random operator
-                                # This is useful for testing or when callsigns don't match exactly
-                                if qsos_by_operator:
-                                    import random
-                                    found_operator = random.choice(list(qsos_by_operator.keys()))
-                                    print(f"DEBUG: No exact match for call {call}, assigning to random operator {found_operator}")
 
-                            # Only assign error if we found a definitive match
+                            # Only assign error if we found a definitive match - NO RANDOM ASSIGNMENT
                             if found_operator:
                                 print(f"DEBUG: Adding NIL error for operator: {found_operator}")
                                 result.add_nil(found_operator)
                                 result.add_invalid_call(call)
                             else:
-                                print(f"DEBUG: Could not find operator for NIL QSO with call {call}, skipping error assignment")
+                                print(f"DEBUG: Could not find operator for NIL QSO with call {call} - this call is not in our ADIF file, skipping error assignment")
                                 # Still add to invalid calls but don't assign to any operator
                                 result.add_invalid_call(call)
                         else:
@@ -476,7 +469,6 @@ class UbnReader:
                                         break
 
                                 # If no band match, just use the first QSO for this call
-                                # (since we have the correct callsign, the operator should be right)
                                 if not found_operator and qso_dict[call]:
                                     found_operator = qso_dict[call][0].operator
                                     print(f"DEBUG: Using first QSO operator {found_operator} for incorrect exchange QSO with call {call}")

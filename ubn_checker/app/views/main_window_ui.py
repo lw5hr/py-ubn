@@ -344,65 +344,47 @@ class MainWindowUI:
         layout.addWidget(charts_group)
         
     def create_loading_indicator(self):
-        """Create loading indicator components."""
-        # Create loading progress bar
-        self.loading_progress = QProgressBar()
-        self.loading_progress.setRange(0, 100)  # Set determinate range first
-        self.loading_progress.setValue(0)
-        self.loading_progress.setVisible(False)
-        self.loading_progress.setMaximumHeight(20)
-        self.loading_progress.setMinimumWidth(200)  # Ensure minimum width
-        self.loading_progress.setTextVisible(True)  # Show percentage text
+        """Create loading indicator with progress bar."""
+        # Create progress bar widget
+        self.progress_bar = QProgressBar()
+        self.progress_bar.setVisible(False)
+        self.progress_bar.setMinimum(0)
+        self.progress_bar.setMaximum(100)
+
+        # Add progress bar to status bar
+        self.status_bar.addPermanentWidget(self.progress_bar)
 
         # Create loading label
-        self.loading_label = QLabel("Processing file...")
-        self.loading_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.loading_label.setVisible(False)
-        self.loading_label.setStyleSheet("QLabel { color: blue; font-weight: bold; }")
+        self.loading_label = QLabel("")
+        self.status_bar.addWidget(self.loading_label)
 
-        # Add loading components to status bar with proper spacing
-        self.status_bar.addWidget(self.loading_label, 1)  # Stretch factor 1
-        self.status_bar.addPermanentWidget(self.loading_progress)
-        
-        # Create timer for progress animation
-        self.progress_timer = QTimer()
-        self.progress_timer.timeout.connect(self.animate_progress)
-        self.progress_value = 0
+    def show_progress(self, message="Loading...", value=None):
+        """
+        Show progress bar with optional message and value.
 
-    def animate_progress(self):
-        """Animate the progress bar."""
-        self.progress_value += 5
-        if self.progress_value > 100:
-            self.progress_value = 0
-        self.loading_progress.setValue(self.progress_value)
-
-    def show_loading(self, message="Processing file..."):
-        """Show loading indicator with optional custom message."""
+        Args:
+            message: Message to display
+            value: Progress value (0-100), None for indeterminate
+        """
         self.loading_label.setText(message)
-        self.loading_label.setVisible(True)
-        self.loading_progress.setVisible(True)
-        
-        # Start animated progress
-        self.progress_value = 0
-        self.loading_progress.setValue(0)
-        self.progress_timer.start(100)  # Update every 100ms
+        self.progress_bar.setVisible(True)
 
-        # Disable file menu actions during loading
-        self.action_open_adif.setEnabled(False)
-        self.action_open_ubn.setEnabled(False)
-        
-    def hide_loading(self):
-        """Hide loading indicator."""
-        self.loading_label.setVisible(False)
-        self.loading_progress.setVisible(False)
-        
-        # Stop progress animation
-        self.progress_timer.stop()
+        if value is not None:
+            self.progress_bar.setValue(value)
+        else:
+            # Indeterminate progress
+            self.progress_bar.setMaximum(0)
+            self.progress_bar.setMinimum(0)
 
-        # Re-enable file menu actions
-        self.action_open_adif.setEnabled(True)
-        self.action_open_ubn.setEnabled(True)
-        
+    def hide_progress(self):
+        """Hide progress bar and loading message."""
+        self.progress_bar.setVisible(False)
+        self.loading_label.setText("")
+        # Reset progress bar to determinate mode
+        self.progress_bar.setMaximum(100)
+        self.progress_bar.setMinimum(0)
+        self.progress_bar.setValue(0)
+
     def update_summary_labels(self, summary):
         """
         Update the summary labels with UBN file data.
@@ -457,7 +439,7 @@ class MainWindowUI:
         Args:
             operator_stats: Dictionary mapping operators to their statistics
         """
-        # Clear the figure
+        # Clear the previous plot
         self.summary_pie_figure.clear()
 
         if not operator_stats:
@@ -470,7 +452,6 @@ class MainWindowUI:
             ax.set_ylim(0, 1)
             ax.axis('off')
         else:
-            # Create pie chart
             ax = self.summary_pie_figure.add_subplot(111)
 
             # Extract operator names and QSO counts
@@ -494,24 +475,25 @@ class MainWindowUI:
             ax.set_title('QSOs by Operator', fontsize=10, fontweight='bold')
 
         # Refresh the canvas
+        self.summary_pie_figure.tight_layout()
         self.summary_pie_canvas.draw()
 
     def update_bar_chart(self, operator_stats):
         """
-        Update the bar chart with error percentages by operator.
-        
+        Update the bar chart with operator error percentages.
+
         Args:
             operator_stats: Dictionary mapping operators to their statistics
         """
-        # Clear the figure
+        # Clear the previous plot
         self.bar_figure.clear()
-        
+
         if not operator_stats:
             # No data to display
             ax = self.bar_figure.add_subplot(111)
             ax.text(0.5, 0.5, 'No data to display',
                    horizontalalignment='center', verticalalignment='center',
-                   transform=ax.transAxes, fontsize=10)
+                   transform=ax.transAxes, fontsize=8)
             ax.set_xlim(0, 1)
             ax.set_ylim(0, 1)
             ax.axis('off')
@@ -523,24 +505,28 @@ class MainWindowUI:
             operators = list(operator_stats.keys())
             error_percentages = [stats.error_percentage for stats in operator_stats.values()]
 
+            # Truncate long operator names for better display
+            display_operators = [op[:6] + '..' if len(op) > 8 else op for op in operators]
+
             # Create the bar chart
-            bars = ax.bar(operators, error_percentages, color='skyblue', edgecolor='navy')
+            bars = ax.bar(display_operators, error_percentages, color='skyblue', edgecolor='navy')
 
             # Add value labels on bars
             for bar, percentage in zip(bars, error_percentages):
                 height = bar.get_height()
-                ax.text(bar.get_x() + bar.get_width()/2., height + 0.1,
-                       f'{percentage:.1f}%', ha='center', va='bottom', fontsize=8)
+                if height > 0:  # Only show label if there are errors
+                    ax.text(bar.get_x() + bar.get_width()/2., height + 0.05,
+                           f'{percentage:.1f}%', ha='center', va='bottom', fontsize=6)
 
-            ax.set_xlabel('Operator', fontsize=9)
-            ax.set_ylabel('Error Percentage (%)', fontsize=9)
-            ax.set_title('Error Percentage by Operator', fontsize=10, fontweight='bold')
-            ax.tick_params(axis='x', labelsize=8, rotation=45)
-            ax.tick_params(axis='y', labelsize=8)
+            ax.set_xlabel('Operator', fontsize=7)
+            ax.set_ylabel('Error %', fontsize=7)
+            ax.set_title('Error Percentage by Operator', fontsize=8, fontweight='bold', pad=10)
+            ax.tick_params(axis='x', labelsize=6, rotation=45)
+            ax.tick_params(axis='y', labelsize=6)
             ax.grid(True, alpha=0.3)
 
         # Adjust layout and refresh
-        self.bar_figure.tight_layout()
+        self.bar_figure.tight_layout(pad=1.5)
         self.bar_canvas.draw()
 
     def update_invalid_calls_chart(self, operator_stats):
@@ -550,15 +536,15 @@ class MainWindowUI:
         Args:
             operator_stats: Dictionary mapping operators to their statistics
         """
-        # Clear the figure
+        # Clear the previous plot
         self.invalid_calls_figure.clear()
-        
+
         if not operator_stats:
             # No data to display
             ax = self.invalid_calls_figure.add_subplot(111)
             ax.text(0.5, 0.5, 'No data to display',
                    horizontalalignment='center', verticalalignment='center',
-                   transform=ax.transAxes, fontsize=10)
+                   transform=ax.transAxes, fontsize=8)
             ax.set_xlim(0, 1)
             ax.set_ylim(0, 1)
             ax.axis('off')
@@ -570,25 +556,28 @@ class MainWindowUI:
             operators = list(operator_stats.keys())
             nil_errors = [stats.nil_errors for stats in operator_stats.values()]
 
+            # Truncate long operator names for better display
+            display_operators = [op[:6] + '..' if len(op) > 8 else op for op in operators]
+
             # Create the bar chart
-            bars = ax.bar(operators, nil_errors, color='lightcoral', edgecolor='darkred')
+            bars = ax.bar(display_operators, nil_errors, color='lightcoral', edgecolor='darkred')
 
             # Add value labels on bars
             for bar, count in zip(bars, nil_errors):
                 height = bar.get_height()
                 if height > 0:  # Only show label if there are errors
-                    ax.text(bar.get_x() + bar.get_width()/2., height + 0.05,
-                           f'{count}', ha='center', va='bottom', fontsize=8)
+                    ax.text(bar.get_x() + bar.get_width()/2., height + 0.02,
+                           f'{count}', ha='center', va='bottom', fontsize=6)
 
-            ax.set_xlabel('Operator', fontsize=9)
-            ax.set_ylabel('Invalid Calls Count', fontsize=9)
-            ax.set_title('Invalid Calls by Operator', fontsize=10, fontweight='bold')
-            ax.tick_params(axis='x', labelsize=8, rotation=45)
-            ax.tick_params(axis='y', labelsize=8)
+            ax.set_xlabel('Operator', fontsize=7)
+            ax.set_ylabel('Invalid Calls', fontsize=7)
+            ax.set_title('Invalid Calls by Operator', fontsize=8, fontweight='bold', pad=10)
+            ax.tick_params(axis='x', labelsize=6, rotation=45)
+            ax.tick_params(axis='y', labelsize=6)
             ax.grid(True, alpha=0.3)
 
         # Adjust layout and refresh
-        self.invalid_calls_figure.tight_layout()
+        self.invalid_calls_figure.tight_layout(pad=1.5)
         self.invalid_calls_canvas.draw()
 
     def update_bad_exchanges_chart(self, operator_stats):
@@ -598,15 +587,15 @@ class MainWindowUI:
         Args:
             operator_stats: Dictionary mapping operators to their statistics
         """
-        # Clear the figure
+        # Clear the previous plot
         self.bad_exchanges_figure.clear()
-        
+
         if not operator_stats:
             # No data to display
             ax = self.bad_exchanges_figure.add_subplot(111)
             ax.text(0.5, 0.5, 'No data to display',
                    horizontalalignment='center', verticalalignment='center',
-                   transform=ax.transAxes, fontsize=10)
+                   transform=ax.transAxes, fontsize=8)
             ax.set_xlim(0, 1)
             ax.set_ylim(0, 1)
             ax.axis('off')
@@ -618,25 +607,28 @@ class MainWindowUI:
             operators = list(operator_stats.keys())
             bad_exchange_errors = [stats.bad_exchange_errors for stats in operator_stats.values()]
 
+            # Truncate long operator names for better display
+            display_operators = [op[:6] + '..' if len(op) > 8 else op for op in operators]
+
             # Create the bar chart
-            bars = ax.bar(operators, bad_exchange_errors, color='lightgreen', edgecolor='darkgreen')
+            bars = ax.bar(display_operators, bad_exchange_errors, color='lightgreen', edgecolor='darkgreen')
 
             # Add value labels on bars
             for bar, count in zip(bars, bad_exchange_errors):
                 height = bar.get_height()
                 if height > 0:  # Only show label if there are errors
-                    ax.text(bar.get_x() + bar.get_width()/2., height + 0.05,
-                           f'{count}', ha='center', va='bottom', fontsize=8)
+                    ax.text(bar.get_x() + bar.get_width()/2., height + 0.02,
+                           f'{count}', ha='center', va='bottom', fontsize=6)
 
-            ax.set_xlabel('Operator', fontsize=9)
-            ax.set_ylabel('Bad Exchanges Count', fontsize=9)
-            ax.set_title('Bad Exchanges by Operator', fontsize=10, fontweight='bold')
-            ax.tick_params(axis='x', labelsize=8, rotation=45)
-            ax.tick_params(axis='y', labelsize=8)
+            ax.set_xlabel('Operator', fontsize=7)
+            ax.set_ylabel('Bad Exchanges', fontsize=7)
+            ax.set_title('Bad Exchanges by Operator', fontsize=8, fontweight='bold', pad=10)
+            ax.tick_params(axis='x', labelsize=6, rotation=45)
+            ax.tick_params(axis='y', labelsize=6)
             ax.grid(True, alpha=0.3)
 
         # Adjust layout and refresh
-        self.bad_exchanges_figure.tight_layout()
+        self.bad_exchanges_figure.tight_layout(pad=1.5)
         self.bad_exchanges_canvas.draw()
 
     def update_file_label(self, file_path):
@@ -652,3 +644,59 @@ class MainWindowUI:
             self.lbl_current_file.setText(f"Current file: {filename}")
         else:
             self.lbl_current_file.setText("No file loaded")
+
+    def update_pie_chart_with_totals(self, operator_qsos):
+        """
+        Update the pie chart with total QSO counts by operator.
+
+        Args:
+            operator_qsos: Dictionary mapping operators to their QSO counts
+        """
+        # Clear the previous plot
+        self.summary_pie_figure.clear()
+
+        if not operator_qsos:
+            # No data to display
+            ax = self.summary_pie_figure.add_subplot(111)
+            ax.text(0.5, 0.5, 'No data to display',
+                   horizontalalignment='center', verticalalignment='center',
+                   transform=ax.transAxes, fontsize=12)
+            ax.set_xlim(0, 1)
+            ax.set_ylim(0, 1)
+            ax.axis('off')
+        else:
+            ax = self.summary_pie_figure.add_subplot(111)
+
+            # Create the pie chart showing total numbers
+            labels = list(operator_qsos.keys())
+            sizes = list(operator_qsos.values())
+
+            # Generate colors for better distinction
+            colors = plt.cm.Set3(range(len(labels)))
+
+            # Create pie chart with total numbers instead of percentages
+            wedges, texts, autotexts = ax.pie(
+                sizes,
+                labels=[f"{label}\n({size} QSOs)" for label, size in zip(labels, sizes)],
+                autopct='',  # No percentage labels
+                startangle=90,
+                colors=colors,
+                textprops={'fontsize': 7, 'weight': 'bold'},  # Reduced font size
+                explode=[0.05] * len(labels)
+            )
+
+            # Enhance label visibility
+            for text in texts:
+                text.set_fontsize(7)  # Reduced font size
+                text.set_weight('bold')
+
+            ax.axis('equal')
+
+            # Set title
+            ax.set_title('Total QSOs by Operator', fontsize=11, fontweight='bold', pad=15)  # Reduced font size
+
+        # Adjust layout
+        self.summary_pie_figure.tight_layout()
+
+        # Redraw the canvas
+        self.summary_pie_canvas.draw()
