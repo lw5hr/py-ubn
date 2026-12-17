@@ -21,7 +21,20 @@ a = Analysis(
         'PyQt5.QtGui',
         'PyQt5.QtWidgets',
         'tkinter',
-        'matplotlib.backends._backend_tk'
+        'matplotlib.backends._backend_tk',
+        # Installed in the dev venv but not used by the app: keep them out of the exe.
+        'PySide6',
+        'PySide2',
+        'scipy',
+        'pyarrow',
+        'plotly',
+        'IPython',
+        'jedi',
+        'parso',
+        'zmq',
+        'pytest',
+        'psycopg2',
+        'notebook',
     ],
     noarchive=False,
 )

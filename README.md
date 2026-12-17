@@ -133,11 +133,13 @@ This error occurs when trying to run a script directly that uses relative import
 
 ## Building an Executable
 
-You can build a standalone executable using PyInstaller:
+Build the standalone executable with PyInstaller from a clean virtual environment that has only the app's dependencies. If PySide6 or PyQt5 are installed in the same environment, PyInstaller can bundle their Qt DLLs instead of PyQt6's and the exe fails to start.
 
 ```
-# From the project root directory
-pyinstaller main.spec
+# From the project root directory (Windows)
+python -m venv .venv-build
+.venv-build\Scripts\pip install -r requirements-build.txt
+.venv-build\Scripts\python -m PyInstaller --noconfirm main.spec
 ```
 
 The executable is created as `dist/UBN-Checker.exe`. The version shown in its file properties comes from `version_info.txt`; keep it in step with `ubn_checker/app/version.py`.

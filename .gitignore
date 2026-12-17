@@ -6,6 +6,7 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+.venv-build/
 
 # Build output (PyInstaller)
 build/
@@ -23,6 +24,7 @@ logs/
 /*.txt
 !/requirements.txt
 !/version_info.txt
+!/requirements-build.txt
 /*.csv
 /*.xlsx
 /*.pdf
