@@ -14,10 +14,9 @@ Author: LW5HR
 """
 
 import io
-import re
 import datetime as dt
 from collections import Counter, defaultdict
-from typing import Dict, List, Optional
+from typing import Optional
 
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -33,8 +32,10 @@ from reportlab.platypus import (
     PageBreak, KeepTogether, CondPageBreak,
 )
 
-from ..models.band_error_stats import BAND_ORDER
 from ..models.qso import unique_qsos
+from . import charts
+from .charts import LIGHT
+from .insights import Analysis, TYPE_ORDER, MIN_SAMPLE, analyze
 
 # --------------------------------------------------------------------------
 # Palette (reference data-viz palette; first three categorical slots are
@@ -46,18 +47,8 @@ RULE = "#d9d9d9"
 FILL = "#f4f5f7"
 ACCENT = "#257de0"
 
-TYPE_COLORS = {            # error type -> categorical slot (fixed order)
-    "NIL": "#257de0",          # slot 1 blue
-    "Bad Call": "#f47230",     # slot 2 orange
-    "Bad Exchange": "#00b894", # slot 3 aqua
-}
-TYPE_ORDER = ["NIL", "Bad Call", "Bad Exchange"]
+TYPE_COLORS = LIGHT.type_colors
 
-# Sequential blue ramp (light -> dark) for the band heatmap
-SEQ_RAMP = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1",
-            "#338ced", "#2370cd", "#1757ac"]
-SEQ_BINS = [1, 2, 3, 4, 5, 6, 8]  # % thresholds between ramp steps
-MIN_SAMPLE = 20                    # QSOs below which a band rate is not shaded
 
 PAGE_W, PAGE_H = A4
 MARGIN = 18 * mm
@@ -66,66 +57,6 @@ CONTENT_W = PAGE_W - 2 * MARGIN
 
 def _c(hex_color: str) -> colors.Color:
     return colors.HexColor(hex_color)
-
-
-# --------------------------------------------------------------------------
-# UBN file extras (header and results by band)
-# --------------------------------------------------------------------------
-def read_ubn_header(path: Optional[str]) -> Dict[str, str]:
-    """Return Contest, Call, Operators, Category and Processed from the UBN header."""
-    header = {}
-    if not path:
-        return header
-    pattern = re.compile(r"^\s*(Contest|Call|Operators|Category|Processed):\s*(.+?)\s*$")
-    try:
-        with open(path, encoding="utf-8", errors="ignore") as fh:
-            for i, line in enumerate(fh):
-                if i > 30:
-                    break
-                m = pattern.match(line)
-                if m:
-                    header[m.group(1).lower()] = m.group(2)
-    except OSError:
-        pass
-    return header
-
-
-def read_band_results(path: Optional[str]) -> List[dict]:
-    """
-    Parse the "Results By Band" section: one dict per band with raw/final QSOs,
-    QSO points and multipliers. The column set differs by contest, but QSO and
-    QSO points always come first and the multiplier total last.
-    """
-    rows: Dict[str, dict] = {}
-    if not path:
-        return []
-    line_re = re.compile(r"^\s*(Raw|Final)\s+(\d+M)\s+([\d\s]+)$", re.IGNORECASE)
-    in_section = False
-    try:
-        with open(path, encoding="utf-8", errors="ignore") as fh:
-            for line in fh:
-                if "Results By Band" in line:
-                    in_section = True
-                    continue
-                if in_section and line.strip().startswith("****"):
-                    break
-                if not in_section:
-                    continue
-                m = line_re.match(line)
-                if not m:
-                    continue
-                kind, band, nums = m.group(1).lower(), m.group(2).upper(), m.group(3).split()
-                if len(nums) < 3:
-                    continue
-                row = rows.setdefault(band, {"band": band})
-                row[f"{kind}_qso"] = int(nums[0])
-                row[f"{kind}_qpts"] = int(nums[1])
-                row[f"{kind}_mult"] = int(nums[-1])
-    except OSError:
-        return []
-    result = [r for r in rows.values() if r.get("raw_qso", 0) > 0 and "final_qso" in r]
-    result.sort(key=lambda r: BAND_ORDER.index(r["band"]) if r["band"] in BAND_ORDER else 99)
-    return result
 
 
 # --------------------------------------------------------------------------
@@ -237,150 +168,10 @@ def _fig_to_image(fig: Figure, width: float) -> Image:
     return Image(buf, width=width, height=width * h_in / w_in)
 
 
-def _style_axes(ax):
-    for side in ("top", "right", "left"):
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(RULE)
-    ax.tick_params(colors=TEXT_2, labelsize=7.5, length=0)
-    ax.set_axisbelow(True)
-
-
-def _operator_chart(op_rows: List[dict], team_rate: float) -> Optional[Image]:
-    rows = [r for r in op_rows if r["qsos"] >= MIN_SAMPLE]
-    if not rows:
-        return None
-    rows = sorted(rows, key=lambda r: r["rate"])  # highest ends up on top
-    height = 0.42 * len(rows) + 0.9
-    fig = Figure(figsize=(6.85, height))
-    ax = fig.add_subplot(111)
-    _style_axes(ax)
-    ax.grid(axis="x", color="#ececec", linewidth=0.6)
-
-    y = range(len(rows))
-    left = [0.0] * len(rows)
-    for etype in TYPE_ORDER:
-        key = {"NIL": "nil", "Bad Call": "bad_call", "Bad Exchange": "bad_exch"}[etype]
-        vals = [r[key] / r["qsos"] * 100 for r in rows]
-        ax.barh(list(y), vals, left=left, height=0.58, color=TYPE_COLORS[etype],
-                edgecolor="white", linewidth=1.2, label=etype)
-        left = [l + v for l, v in zip(left, vals)]
-
-    for yi, r in zip(y, rows):
-        ax.text(r["rate"] + 0.06, yi, f"{r['rate']:.2f}%", va="center", ha="left",
-                fontsize=7.5, color=TEXT)
-    ax.axvline(team_rate, color=TEXT_2, linewidth=0.9, linestyle=(0, (3, 2)))
-    ax.text(team_rate, len(rows) - 0.35, f" team {team_rate:.2f}%", fontsize=7,
-            color=TEXT_2, va="bottom", ha="left")
-
-    ax.set_yticks(list(y))
-    ax.set_yticklabels([r["op"] for r in rows], fontsize=8, color=TEXT)
-    ax.set_xlim(0, max(r["rate"] for r in rows) * 1.18 + 0.2)
-    ax.set_ylim(-0.6, len(rows) - 0.1)
-    ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}%")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False,
-              fontsize=7.5, handlelength=1.2, handleheight=0.9, labelcolor=TEXT)
-    fig.tight_layout(pad=0.4)
-    return _fig_to_image(fig, CONTENT_W)
-
-
-def _time_chart(blocks: List[dict], team_rate: float, hours: int) -> Optional[Image]:
-    if len(blocks) < 2:
-        return None
-    fig = Figure(figsize=(6.85, 2.3))
-    ax = fig.add_subplot(111)
-    _style_axes(ax)
-    ax.grid(axis="y", color="#ececec", linewidth=0.6)
-    x = list(range(len(blocks)))
-    rates = [b["rate"] for b in blocks]
-    ax.bar(x, rates, width=0.72, color=ACCENT, edgecolor="white", linewidth=1.2)
-    ax.axhline(team_rate, color=TEXT_2, linewidth=0.9, linestyle=(0, (3, 2)))
-    from matplotlib.transforms import blended_transform_factory
-    ax.text(1.005, team_rate, f"team\n{team_rate:.2f}%", fontsize=7, color=TEXT_2,
-            va="center", ha="left", clip_on=False,
-            transform=blended_transform_factory(ax.transAxes, ax.transData))
-    worst = max(range(len(blocks)), key=lambda i: rates[i])
-    ax.text(worst, rates[worst], f"{rates[worst]:.1f}%", ha="center", va="bottom",
-            fontsize=7.5, color=TEXT)
-    ax.set_xticks(x)
-    # "Sat 00Z" -> two lines; show the day only where it changes
-    labels, prev_day = [], None
-    for b in blocks:
-        day, hour = b["label"].split()
-        labels.append(f"{hour}\n{day}" if day != prev_day else hour)
-        prev_day = day
-    ax.set_xticklabels(labels, fontsize=7, color=TEXT_2)
-    ax.set_xlim(-0.6, len(blocks) - 0.4)
-    ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}%")
-    ax.set_ylabel(f"Error rate per {hours} h", fontsize=7.5, color=TEXT_2)
-    ax.set_ylim(0, max(rates) * 1.2 + 0.2)
-    fig.tight_layout(pad=0.4)
-    return _fig_to_image(fig, CONTENT_W)
-
-
-# --------------------------------------------------------------------------
-# Data preparation
-# --------------------------------------------------------------------------
-def _operator_rows(ubn_result) -> List[dict]:
-    rows = []
-    for op, s in ubn_result.operator_stats.items():
-        rows.append(dict(op=op or "(blank)", qsos=s.total_qsos, nil=s.nil_errors,
-                         bad_call=s.bad_call_errors, bad_exch=s.bad_exchange_errors,
-                         errors=s.total_errors, rate=s.error_percentage, stats=s))
-    rows.sort(key=lambda r: (-r["rate"], r["op"]))
-    return rows
-
-
-def _band_matrix(ubn_result):
-    """Per operator and band: (errors, qsos). Plus team totals per band."""
-    matrix = defaultdict(dict)
-    team = defaultdict(lambda: [0, 0])
-    for op, s in ubn_result.operator_stats.items():
-        for band, bs in s.band_stats.items():
-            matrix[op or "(blank)"][band] = (bs.total_errors, bs.total_qsos)
-            team[band][0] += bs.total_errors
-            team[band][1] += bs.total_qsos
-    bands = sorted([b for b, (_, q) in team.items() if q > 0],
-                   key=lambda b: BAND_ORDER.index(b) if b in BAND_ORDER else 99)
-    return matrix, team, bands
-
-
-def _time_blocks(qsos, error_qsos, hours: int = 3) -> List[dict]:
-    uq = unique_qsos(qsos)
-    if not uq:
-        return []
-    start = dt.datetime.combine(uq[0].date, uq[0].time).replace(minute=0, second=0)
-    start = start.replace(hour=start.hour - start.hour % hours)
-    qso_count, err_count = Counter(), Counter()
-    for q in uq:
-        idx = int((dt.datetime.combine(q.date, q.time) - start).total_seconds() // (hours * 3600))
-        qso_count[idx] += 1
-    for e in error_qsos:
-        try:
-            t = dt.datetime.strptime(f"{e.date} {e.time}", "%Y-%m-%d %H%M")
-        except ValueError:
-            continue
-        err_count[int((t - start).total_seconds() // (hours * 3600))] += 1
-    blocks = []
-    for idx in range(0, max(qso_count) + 1):
-        n = qso_count.get(idx, 0)
-        block_start = start + dt.timedelta(hours=idx * hours)
-        if n < MIN_SAMPLE:
-            continue
-        blocks.append(dict(label=block_start.strftime("%a %H") + "Z", qsos=n,
-                           errors=err_count.get(idx, 0),
-                           rate=err_count.get(idx, 0) / n * 100))
-    return blocks
-
-
-def _heat_color(rate: float) -> str:
-    step = sum(1 for b in SEQ_BINS if rate >= b)
-    return SEQ_RAMP[step]
-
-
 # --------------------------------------------------------------------------
 # Sections
 # --------------------------------------------------------------------------
-def _kpi_cards(st, summary, team_rate, total_errors):
+def _kpi_cards(st, summary, a: Analysis):
     def card(value, label, sub=""):
         return [Paragraph(label.upper(), st["kpi_label"]),
                 Paragraph(value, st["kpi_value"]),
@@ -394,7 +185,7 @@ def _kpi_cards(st, summary, team_rate, total_errors):
         card(f"{summary.final_qso:,}" if summary.final_qso else "-", "Final QSOs",
              f"raw {summary.raw_qso:,}  ·  -{summary.raw_qso - summary.final_qso:,}"
              if summary.raw_qso else ""),
-        card(f"{team_rate:.2f}%", "Error rate", f"{total_errors} errors"),
+        card(f"{a.team_rate:.2f}%", "Error rate", f"{a.total_errors} errors"),
         card(f"{summary.final_mults:,}" if summary.final_mults else "-", "Final mults",
              f"raw {summary.raw_mults:,}  ·  -{summary.raw_mults - summary.final_mults}"
              if summary.raw_mults else ""),
@@ -442,89 +233,6 @@ def _error_mix_table(summary, ubn_result):
     return t
 
 
-def _findings(op_rows, team_rate, matrix, team_band, bands, blocks, summary,
-              ubn_result, header_ops):
-    items = []
-    total_err = summary.not_in_log + summary.incorrect_calls + summary.incorrect_exchanges
-    counts = {"NIL": summary.not_in_log, "Bad Call": summary.incorrect_calls,
-              "Bad Exchange": summary.incorrect_exchanges}
-    if total_err:
-        main = max(counts, key=counts.get)
-        items.append(f"<b>{main}</b> is the most frequent error type: {counts[main]} of "
-                     f"{total_err} errors ({counts[main] / total_err * 100:.0f}%).")
-    if summary.raw_score and summary.final_score:
-        red = (summary.raw_score - summary.final_score) / summary.raw_score * 100
-        items.append(f"Log checking reduced the score by <b>{red:.1f}%</b> "
-                     f"({summary.raw_score - summary.final_score:,} points).")
-
-    ranked = [r for r in op_rows if r["qsos"] >= MIN_SAMPLE]
-    if len(ranked) >= 2:
-        hi, lo = ranked[0], ranked[-1]
-        items.append(f"Highest operator error rate: <b>{hi['op']}</b> with "
-                     f"{hi['rate']:.2f}% ({hi['rate'] - team_rate:+.2f} points vs. team). "
-                     f"Lowest: <b>{lo['op']}</b> with {lo['rate']:.2f}%.")
-
-    band_rates = {b: e / q * 100 for b, (e, q) in team_band.items() if q >= MIN_SAMPLE}
-    if band_rates:
-        worst_band = max(band_rates, key=band_rates.get)
-        e, q = team_band[worst_band]
-        items.append(f"Team error rate is highest on <b>{worst_band}</b>: "
-                     f"{band_rates[worst_band]:.2f}% ({e} errors in {q} QSOs).")
-
-    cells = [(op, b, e, q) for op, d in matrix.items() for b, (e, q) in d.items()
-             if q >= MIN_SAMPLE and e > 0]
-    if cells:
-        op, b, e, q = max(cells, key=lambda c: c[2] / c[3])
-        items.append(f"Weakest operator-band combination: <b>{op} on {b}</b>, "
-                     f"{e / q * 100:.1f}% ({e} errors in {q} QSOs).")
-
-    if blocks:
-        worst = max(blocks, key=lambda b: b["rate"])
-        items.append(f"Worst time block: <b>{worst['label']}</b> with {worst['rate']:.1f}% "
-                     f"({worst['errors']} errors in {worst['qsos']} QSOs).")
-
-    if ubn_result.lost_multipliers:
-        n = len(ubn_result.lost_multipliers)
-        items.append(f"<b>{n}</b> multiplier{'s' if n != 1 else ''} lost because of errors "
-                     f"(see Lost multipliers).")
-
-    if header_ops:
-        extra = [(r["op"], r["qsos"]) for r in op_rows if r["op"] not in header_ops]
-        if extra:
-            txt = ", ".join(f"{op} ({n} QSOs)" for op, n in extra)
-            items.append(f"Data check: the ADIF has QSOs under operator names not listed "
-                         f"in the UBN report: {txt}.")
-    return items
-
-
-def _operator_table(op_rows, team_rate, st):
-    head = ["#", "Operator", "QSOs", "NIL", "Bad Call", "Bad Exch.", "Errors",
-            "Error %", "vs. team"]
-    data = [head]
-    rank = 0
-    for r in op_rows:
-        ranked = r["qsos"] >= MIN_SAMPLE
-        rank += 1 if ranked else 0
-        data.append([str(rank) if ranked else "", r["op"], f"{r['qsos']:,}", r["nil"],
-                     r["bad_call"], r["bad_exch"], r["errors"], f"{r['rate']:.2f}%",
-                     f"{r['rate'] - team_rate:+.2f}" if ranked else ""])
-    tq = sum(r["qsos"] for r in op_rows)
-    data.append(["", "Team", f"{tq:,}", sum(r["nil"] for r in op_rows),
-                 sum(r["bad_call"] for r in op_rows), sum(r["bad_exch"] for r in op_rows),
-                 sum(r["errors"] for r in op_rows), f"{team_rate:.2f}%", ""])
-    widths = [8 * mm, 30 * mm, 20 * mm, 16 * mm, 18 * mm, 20 * mm, 18 * mm, 20 * mm]
-    widths.append(CONTENT_W - sum(widths))
-    t = Table(data, colWidths=widths, repeatRows=1)
-    style = _table_style(numeric_from=2, total_row=True)
-    style.add("ALIGN", (0, 0), (0, -1), "CENTER")
-    style.add("FONTNAME", (7, 1), (7, -1), "Helvetica-Bold")
-    for i, r in enumerate(op_rows, start=1):
-        if r["qsos"] < MIN_SAMPLE:
-            style.add("TEXTCOLOR", (0, i), (-1, i), _c(TEXT_2))
-    t.setStyle(style)
-    return t
-
-
 def _band_results_table(band_rows):
     head = ["Band", "Raw QSOs", "Final QSOs", "QSOs lost", "Loss %", "Raw mults",
             "Final mults", "Mults lost"]
@@ -547,65 +255,17 @@ def _band_results_table(band_rows):
     return t
 
 
-def _heatmap_table(op_rows, matrix, team_band, bands, st):
-    ops = [r["op"] for r in op_rows if r["qsos"] >= MIN_SAMPLE]
-    head = ["Operator"] + bands + ["All"]
-    data = [head]
-    style = _table_style(numeric_from=1, total_row=True)
-    style.add("ALIGN", (1, 0), (-1, -1), "CENTER")
-
-    def cell(e, q, row, col, shade=True):
-        if not q:
-            return "-"
-        rate = e / q * 100
-        txt = f"<b>{rate:.1f}%</b><br/><font size=6.5>{e}/{q}</font>"
-        if shade and q >= MIN_SAMPLE:
-            color = _heat_color(rate)
-            style.add("BACKGROUND", (col, row), (col, row), _c(color))
-            ink = "#ffffff" if SEQ_RAMP.index(color) >= 5 else TEXT
-        else:
-            ink = TEXT_2
-        return Paragraph(f'<font color="{ink}">{txt}</font>', st["cell_c"])
-
-    by_op = {r["op"]: r for r in op_rows}
-    for ri, op in enumerate(ops, start=1):
-        row = [op]
-        for ci, b in enumerate(bands, start=1):
-            e, q = matrix.get(op, {}).get(b, (0, 0))
-            row.append(cell(e, q, ri, ci))
-        r = by_op[op]
-        row.append(cell(r["errors"], r["qsos"], ri, len(bands) + 1, shade=False))
-        data.append(row)
-    team_row = ["Team"]
-    te = tq = 0
-    for ci, b in enumerate(bands, start=1):
-        e, q = team_band[b]
-        te, tq = te + e, tq + q
-        team_row.append(cell(e, q, len(ops) + 1, ci, shade=False))
-    team_row.append(cell(te, tq, len(ops) + 1, len(bands) + 1, shade=False))
-    data.append(team_row)
-
-    first = 30 * mm
-    w = (CONTENT_W - first) / (len(bands) + 1)
-    t = Table(data, colWidths=[first] + [w] * (len(bands) + 1), repeatRows=1)
-    style.add("LINEBEFORE", (len(bands) + 1, 0), (len(bands) + 1, -1), 0.75, _c(TEXT_2))
-    style.add("LINEBELOW", (0, 1), (-1, -1), 0.6, colors.white)  # gap between cells
-    style.add("LINEAFTER", (1, 1), (len(bands), -2), 0.6, colors.white)
-    t.setStyle(style)
-    return t
-
-
 def _heat_legend(st):
-    labels = ["< 1%"] + [f"{a}-{b}%" for a, b in zip(SEQ_BINS, SEQ_BINS[1:])] + [f">= {SEQ_BINS[-1]}%"]
+    bins = LIGHT.seq_bins
+    labels = ["< 1%"] + [f"{a}-{b}%" for a, b in zip(bins, bins[1:])] + [f">= {bins[-1]}%"]
     data = [labels]
     t = Table(data, colWidths=[16 * mm] * len(labels), rowHeights=[5 * mm])
     style = [("FONTSIZE", (0, 0), (-1, -1), 6.5), ("ALIGN", (0, 0), (-1, -1), "CENTER"),
              ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 0), (-1, -1), 1),
              ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]
-    for i, color in enumerate(SEQ_RAMP):
+    for i, color in enumerate(LIGHT.seq_ramp):
         style.append(("BACKGROUND", (i, 0), (i, 0), _c(color)))
-        style.append(("TEXTCOLOR", (i, 0), (i, 0),
-                      colors.white if i >= 5 else _c(TEXT)))
+        style.append(("TEXTCOLOR", (i, 0), (i, 0), _c(LIGHT.seq_ink[i])))
     t.setStyle(TableStyle(style))
     t.hAlign = "LEFT"
     return t
@@ -674,11 +334,86 @@ def _error_detail_tables(ubn_result, st):
     return flow
 
 
+def _operator_table(a: Analysis):
+    data = [["#", "Operator", "QSOs", "NIL", "Bad Call", "Bad Exch.", "Errors",
+             "Error %", "vs. team"]]
+    for r in a.operators:
+        data.append([str(r.rank) if r.ranked else "", r.op, f"{r.qsos:,}", r.nil,
+                     r.bad_call, r.bad_exch, r.errors, f"{r.rate:.2f}%",
+                     f"{r.vs_team:+.2f}" if r.ranked else ""])
+    data.append(["", "Team", f"{a.total_qsos:,}", a.type_counts["NIL"],
+                 a.type_counts["Bad Call"], a.type_counts["Bad Exchange"], a.total_errors,
+                 f"{a.team_rate:.2f}%", ""])
+    widths = [8 * mm, 30 * mm, 20 * mm, 16 * mm, 18 * mm, 20 * mm, 18 * mm, 20 * mm]
+    widths.append(CONTENT_W - sum(widths))
+    t = Table(data, colWidths=widths, repeatRows=1)
+    style = _table_style(numeric_from=2, total_row=True)
+    style.add("ALIGN", (0, 0), (0, -1), "CENTER")
+    style.add("FONTNAME", (7, 1), (7, -1), "Helvetica-Bold")
+    for i, r in enumerate(a.operators, start=1):
+        if not r.ranked:
+            style.add("TEXTCOLOR", (0, i), (-1, i), _c(TEXT_2))
+    t.setStyle(style)
+    return t
+
+
+def _heatmap_table(a: Analysis, st):
+    ops = [r for r in a.operators if r.ranked]
+    bands = a.bands
+    data = [["Operator"] + bands + ["All"]]
+    style = _table_style(numeric_from=1, total_row=True)
+    style.add("ALIGN", (1, 0), (-1, -1), "CENTER")
+
+    def cell(e, q, row, col, shade=True):
+        if not q:
+            return "-"
+        rate = e / q * 100
+        txt = f"<b>{rate:.1f}%</b><br/><font size=6.5>{e}/{q}</font>"
+        if shade and q >= MIN_SAMPLE:
+            i = LIGHT.heat_index(rate)
+            style.add("BACKGROUND", (col, row), (col, row), _c(LIGHT.seq_ramp[i]))
+            ink = LIGHT.seq_ink[i]
+        else:
+            ink = TEXT_2
+        return Paragraph(f'<font color="{ink}">{txt}</font>', st["cell_c"])
+
+    for ri, r in enumerate(ops, start=1):
+        row = [r.op]
+        for ci, b in enumerate(bands, start=1):
+            e, q = a.matrix.get(r.op, {}).get(b, (0, 0))
+            row.append(cell(e, q, ri, ci))
+        row.append(cell(r.errors, r.qsos, ri, len(bands) + 1, shade=False))
+        data.append(row)
+    team_row = ["Team"]
+    for ci, b in enumerate(bands, start=1):
+        e, q = a.team_band[b]
+        team_row.append(cell(e, q, len(ops) + 1, ci, shade=False))
+    team_row.append(cell(a.total_errors, a.total_qsos, len(ops) + 1, len(bands) + 1,
+                         shade=False))
+    data.append(team_row)
+
+    first = 30 * mm
+    w = (CONTENT_W - first) / (len(bands) + 1)
+    t = Table(data, colWidths=[first] + [w] * (len(bands) + 1), repeatRows=1)
+    style.add("LINEBEFORE", (len(bands) + 1, 0), (len(bands) + 1, -1), 0.75, _c(TEXT_2))
+    style.add("LINEBELOW", (0, 1), (-1, -1), 0.6, colors.white)   # gap between cells
+    style.add("LINEAFTER", (1, 1), (len(bands), -2), 0.6, colors.white)
+    t.setStyle(style)
+    return t
+
+
+def _chart_image(draw, height_in: float, *args, **kwargs) -> Image:
+    fig = Figure(figsize=(6.85, height_in))
+    draw(fig, *args, **kwargs)
+    return _fig_to_image(fig, CONTENT_W)
+
+
 # --------------------------------------------------------------------------
 # Entry point
 # --------------------------------------------------------------------------
 def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
-                     ubn_path: Optional[str] = None, adif_path: Optional[str] = None) -> None:
+                     ubn_path: Optional[str] = None, adif_path: Optional[str] = None,
+                     analysis: Optional[Analysis] = None) -> None:
     """
     Write the log-checking report to output_path.
 
@@ -689,29 +424,20 @@ def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
         qsos: QSOs from the ADIF file
         ubn_path: Path of the UBN file (for the header and results by band)
         adif_path: Path of the ADIF file (shown in the report)
+        analysis: Precomputed Analysis (computed here when not given)
     """
     import os
+    from ..version import __version__
 
+    a = analysis or analyze(ubn_result, ubn_summary, qsos, ubn_path)
     st = _styles()
-    header = read_ubn_header(ubn_path)
-    band_rows = read_band_results(ubn_path)
-    call = header.get("call", "")
-    contest = header.get("contest", "Contest")
     generated = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    title = a.title or "Contest"
 
-    op_rows = _operator_rows(ubn_result)
-    total_qsos = sum(r["qsos"] for r in op_rows)
-    total_errors = sum(r["errors"] for r in op_rows)
-    team_rate = total_errors / total_qsos * 100 if total_qsos else 0.0
-    matrix, team_band, bands = _band_matrix(ubn_result)
-    blocks = _time_blocks(qsos, ubn_result.error_qsos, hours=3)
-    header_ops = set(header.get("operators", "").split())
-
-    title = f"{call}  ·  {contest}" if call else contest
     doc = SimpleDocTemplate(
         output_path, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
         topMargin=MARGIN, bottomMargin=17 * mm,
-        title=f"Log checking report - {title}", author="UBN Checker",
+        title=f"Log checking report - {title}", author=f"UBN Checker {__version__}",
     )
     flow = []
 
@@ -720,26 +446,25 @@ def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
     flow.append(Spacer(1, 2))
     flow.append(Paragraph(title, st["title"]))
     meta = []
-    if header.get("category"):
-        meta.append(header["category"])
-    if header.get("processed"):
-        meta.append(f"UBN processed {header['processed']}")
+    if a.header.get("category"):
+        meta.append(a.header["category"])
+    if a.header.get("processed"):
+        meta.append(f"UBN processed {a.header['processed']}")
     if meta:
         flow.append(Paragraph("  ·  ".join(meta), st["subtitle"]))
     flow.append(Spacer(1, 4))
-    ops_line = header.get("operators") or ", ".join(r["op"] for r in op_rows)
+    ops_line = a.header.get("operators") or ", ".join(r.op for r in a.operators)
     files = "  ·  ".join(os.path.basename(p) for p in (adif_path, ubn_path) if p)
     flow.append(Paragraph(f"<b>Operators:</b> {ops_line}", st["body"]))
     if files:
         flow.append(Paragraph(f"<b>Files:</b> {files}", st["small"]))
     flow.append(Spacer(1, 10))
 
-    flow.append(_kpi_cards(st, ubn_summary, team_rate, total_errors))
+    flow.append(_kpi_cards(st, ubn_summary, a))
     flow.append(Spacer(1, 12))
 
     flow.append(Paragraph("Key findings", st["h1"]))
-    for item in _findings(op_rows, team_rate, matrix, team_band, bands, blocks,
-                          ubn_summary, ubn_result, header_ops):
+    for item in a.findings:
         flow.append(Paragraph(item, st["bullet"], bulletText="•"))
     flow.append(Spacer(1, 8))
 
@@ -748,8 +473,8 @@ def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
     flow.append(Spacer(1, 4))
     flow.append(Paragraph(
         f"Error rate = (NIL + Bad Call + Bad Exchange) / raw QSOs. Operator figures use QSOs "
-        f"without dupes ({total_qsos:,} in the ADIF; the UBN reports {ubn_summary.raw_qso:,} "
-        f"raw QSOs).", st["small"]))
+        f"without dupes ({a.total_qsos:,} in the ADIF; the UBN reports "
+        f"{ubn_summary.raw_qso:,} raw QSOs).", st["small"]))
 
     # ---- Page 2: operators --------------------------------------------------
     flow.append(PageBreak())
@@ -757,16 +482,17 @@ def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
     flow.append(Paragraph("Ranked by error rate. Each operator's rate is their errors divided "
                           "by their own QSOs (dupes excluded).", st["small"]))
     flow.append(Spacer(1, 6))
-    flow.append(_operator_table(op_rows, team_rate, st))
-    if any(r["qsos"] < MIN_SAMPLE for r in op_rows):
+    flow.append(_operator_table(a))
+    if any(not r.ranked for r in a.operators):
         flow.append(Spacer(1, 3))
         flow.append(Paragraph(f"Grey rows: fewer than {MIN_SAMPLE} QSOs, not ranked.",
                               st["small"]))
-    chart = _operator_chart(op_rows, team_rate)
-    if chart:
+    ranked = [r for r in a.operators if r.ranked]
+    if ranked:
         flow.append(Spacer(1, 10))
         flow.append(Paragraph("Error rate by operator and type", st["h2"]))
-        flow.append(chart)
+        flow.append(_chart_image(charts.draw_operator_rates, 0.42 * len(ranked) + 0.9,
+                                 a, LIGHT))
 
     station = _station_table(qsos, ubn_result)
     if station:
@@ -776,29 +502,28 @@ def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
     # ---- Page 3: bands and time --------------------------------------------
     flow.append(PageBreak())
     flow.append(Paragraph("Bands", st["h1"]))
-    if band_rows:
+    if a.band_rows:
         flow.append(Paragraph("Results by band (from the UBN report)", st["h2"]))
-        flow.append(_band_results_table(band_rows))
+        flow.append(_band_results_table(a.band_rows))
         flow.append(Spacer(1, 8))
-    if bands:
+    if a.bands:
         flow.append(KeepTogether([
             Paragraph("Error rate by operator and band", st["h2"]),
             Paragraph(f"Each cell: errors on the band / the operator's QSOs on that band. "
                       f"Cells with fewer than {MIN_SAMPLE} QSOs are not shaded.", st["small"]),
             Spacer(1, 4),
-            _heatmap_table(op_rows, matrix, team_band, bands, st),
+            _heatmap_table(a, st),
             Spacer(1, 4),
             _heat_legend(st),
         ]))
-    time_chart = _time_chart(blocks, team_rate, 3)
-    if time_chart:
+    if len(a.blocks) >= 2:
         flow.append(Spacer(1, 8))
         flow.append(KeepTogether([
             Paragraph("Error rate over the contest", st["h2"]),
             Paragraph(f"Team error rate in 3-hour blocks (UTC). Blocks with fewer than "
                       f"{MIN_SAMPLE} QSOs are left out.", st["small"]),
             Spacer(1, 4),
-            time_chart,
+            _chart_image(charts.draw_timeline, 2.4, a, LIGHT, with_qsos=False),
         ]))
 
     # ---- Lost multipliers --------------------------------------------------
@@ -817,4 +542,4 @@ def build_pdf_report(output_path: str, ubn_result, ubn_summary, qsos,
         flow.extend(_error_detail_tables(ubn_result, st))
 
     doc.build(flow, canvasmaker=_numbered_canvas(f"{title}  ·  Log checking report",
-                                                 generated))
+                                                 f"{generated}  ·  v{__version__}"))

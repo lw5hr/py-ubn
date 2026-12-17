@@ -22,6 +22,7 @@ logs/
 /*.ADI
 /*.txt
 !/requirements.txt
+!/version_info.txt
 /*.csv
 /*.xlsx
 /*.pdf

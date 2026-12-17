@@ -3,9 +3,9 @@
 
 a = Analysis(
     ['ubn_checker\\app\\main.py'],
-    pathex=[],
+    pathex=['ubn_checker'],
     binaries=[],
-    datas=[],
+    datas=[('ubn_checker\\resources\\ubn_checker.ico', 'resources')],
     hiddenimports=[
         'PyQt6.QtCore',
         'PyQt6.QtGui',
@@ -46,4 +46,6 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon='ubn_checker\\resources\\ubn_checker.ico',
+    version='version_info.txt',
 )
