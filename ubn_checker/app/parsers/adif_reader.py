@@ -11,7 +11,7 @@ Author: LW5HR
 """
 
 import os
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from ..models.qso import Qso
 from .adif_parser import AdifParser
@@ -82,13 +82,25 @@ class AdifReader:
         Args:
             qso: The QSO to check
         """
-        # Index by call so each QSO is compared only with QSOs of the same call
-        # (a full scan of self.list is O(n^2) and took seconds on big logs).
-        if not hasattr(self, "_by_call"):
-            self._by_call = {}
-        same_call = self._by_call.setdefault(qso.call.upper(), [])
-        for existing_qso in same_call:
+        # Compare only with QSOs of the same call (a full scan of self.list is
+        # O(n^2) and took seconds on big logs).
+        for existing_qso in self._qsos_by_call().get(qso.call.upper(), []):
             if existing_qso is not qso and existing_qso.band and qso.band != existing_qso.band:
                 existing_qso.add_worked_also(qso)
                 qso.add_worked_also(existing_qso)
-        same_call.append(qso)
+
+    def _qsos_by_call(self) -> Dict[str, List[Qso]]:
+        """
+        QSOs in self.list indexed by call. The index follows self.list: QSOs
+        appended since the last call are added, and it is rebuilt if the list
+        was replaced or shortened.
+        """
+        if (getattr(self, "_indexed_list", None) is not self.list
+                or self._indexed_count > len(self.list)):
+            self._indexed_list = self.list
+            self._indexed_count = 0
+            self._by_call = {}
+        for qso in self.list[self._indexed_count:]:
+            self._by_call.setdefault(qso.call.upper(), []).append(qso)
+        self._indexed_count = len(self.list)
+        return self._by_call
