@@ -13,6 +13,9 @@ Author: LW5HR
 from dataclasses import dataclass, field
 from typing import Dict, List, Set, Optional
 from .operator_error_stats import OperatorErrorStats
+from .band_error_stats import BandErrorStats
+from .error_qso import ErrorQso
+from .lost_multiplier import LostMultiplier
 
 @dataclass
 class UbnResult:
@@ -28,7 +31,10 @@ class UbnResult:
         invalid_calls: Set of invalid callsigns found in the UBN file
         operator_stats: Dictionary mapping operators to their error statistics
     """
+    error_qsos: List[ErrorQso] = field(default_factory=list)
+    lost_multipliers: List[LostMultiplier] = field(default_factory=list)
     nil_by_op: Dict[str, int] = field(default_factory=dict)
+    bad_call_by_op: Dict[str, int] = field(default_factory=dict)
     bad_exchange_by_op: Dict[str, int] = field(default_factory=dict)
     unique_by_op: Dict[str, int] = field(default_factory=dict)
     total_by_op: Dict[str, int] = field(default_factory=dict)
@@ -36,25 +42,17 @@ class UbnResult:
     invalid_calls: Set[str] = field(default_factory=set)
     operator_stats: Dict[str, OperatorErrorStats] = field(default_factory=dict)
     
-    def add_nil(self, operator: str) -> None:
-        """
-        Increment the NIL count for an operator.
-        
-        Args:
-            operator: The operator who made the NIL error
-        """
+    def add_nil(self, operator: str, band: Optional[str] = None) -> None:
         self.nil_by_op[operator] = self.nil_by_op.get(operator, 0) + 1
-        self._update_operator_stats(operator, "nil")
-        
-    def add_bad_exchange(self, operator: str) -> None:
-        """
-        Increment the bad exchange count for an operator.
-        
-        Args:
-            operator: The operator who made the bad exchange error
-        """
+        self._update_operator_stats(operator, "nil", band)
+
+    def add_bad_call(self, operator: str, band: Optional[str] = None) -> None:
+        self.bad_call_by_op[operator] = self.bad_call_by_op.get(operator, 0) + 1
+        self._update_operator_stats(operator, "bad_call", band)
+
+    def add_bad_exchange(self, operator: str, band: Optional[str] = None) -> None:
         self.bad_exchange_by_op[operator] = self.bad_exchange_by_op.get(operator, 0) + 1
-        self._update_operator_stats(operator, "bad_exchange")
+        self._update_operator_stats(operator, "bad_exchange", band)
         
     def add_unique(self, operator: str) -> None:
         """
@@ -101,32 +99,40 @@ class UbnResult:
                 else:
                     # Fallback to calculating from individual error types if operator_stats is missing
                     nil = self.nil_by_op.get(operator, 0)
+                    bad_call = self.bad_call_by_op.get(operator, 0)
                     bad = self.bad_exchange_by_op.get(operator, 0)
                     unique = self.unique_by_op.get(operator, 0)
-                    errors = nil + bad + unique
+                    errors = nil + bad_call + bad + unique
                     self.error_percentage_by_op[operator] = (errors / total) * 100
                     
-    def _update_operator_stats(self, operator: str, error_type: str) -> None:
-        """
-        Update the error statistics for an operator.
-        
-        Args:
-            operator: The operator who made the error
-            error_type: The type of error (nil, bad_exchange, unique)
-        """
+    def _update_operator_stats(self, operator: str, error_type: str, band: Optional[str] = None) -> None:
         if operator not in self.operator_stats:
             self.operator_stats[operator] = OperatorErrorStats(operator=operator)
-            
+
+        stats = self.operator_stats[operator]
+
         if error_type == "nil":
-            self.operator_stats[operator].nil_errors += 1
+            stats.nil_errors += 1
+        elif error_type == "bad_call":
+            stats.bad_call_errors += 1
         elif error_type == "bad_exchange":
-            self.operator_stats[operator].bad_exchange_errors += 1
+            stats.bad_exchange_errors += 1
         elif error_type == "unique":
-            self.operator_stats[operator].unique_errors += 1
-            
-        # Recalculate total errors to avoid double counting
-        self.operator_stats[operator].total_errors = (
-            self.operator_stats[operator].nil_errors +
-            self.operator_stats[operator].bad_exchange_errors +
-            self.operator_stats[operator].unique_errors
+            stats.unique_errors += 1
+
+        stats.total_errors = (
+            stats.nil_errors + stats.bad_call_errors +
+            stats.bad_exchange_errors + stats.unique_errors
         )
+
+        if band:
+            if band not in stats.band_stats:
+                stats.band_stats[band] = BandErrorStats(band=band)
+            bs = stats.band_stats[band]
+            if error_type == "nil":
+                bs.nil_errors += 1
+            elif error_type == "bad_call":
+                bs.bad_call_errors += 1
+            elif error_type == "bad_exchange":
+                bs.bad_exchange_errors += 1
+            bs.total_errors = bs.nil_errors + bs.bad_call_errors + bs.bad_exchange_errors

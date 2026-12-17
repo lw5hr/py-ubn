@@ -140,15 +140,15 @@ def setup_debug_shortcuts(app, window):
             logger.info("Debug level changed to DEBUG")
     
     # Ctrl+Shift+P for performance report
-    perf_shortcut = QShortcut(QKeySequence(Qt.Key.Key_P | Qt.Modifier.CTRL | Qt.Modifier.SHIFT), window)
+    perf_shortcut = QShortcut(QKeySequence("Ctrl+Shift+P"), window)
     perf_shortcut.activated.connect(show_performance_report)
     
     # Ctrl+Shift+M for method call report
-    method_shortcut = QShortcut(QKeySequence(Qt.Key.Key_M | Qt.Modifier.CTRL | Qt.Modifier.SHIFT), window)
+    method_shortcut = QShortcut(QKeySequence("Ctrl+Shift+M"), window)
     method_shortcut.activated.connect(show_method_call_report)
     
     # Ctrl+Shift+D to toggle debug level
-    debug_shortcut = QShortcut(QKeySequence(Qt.Key.Key_D | Qt.Modifier.CTRL | Qt.Modifier.SHIFT), window)
+    debug_shortcut = QShortcut(QKeySequence("Ctrl+Shift+D"), window)
     debug_shortcut.activated.connect(toggle_debug_level)
     
     logger.info("Debug shortcuts configured:")

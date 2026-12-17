@@ -11,6 +11,7 @@ Author: LW5HR
 
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
+from .band_error_stats import BandErrorStats
 
 @dataclass
 class OperatorErrorStats:
@@ -28,21 +29,18 @@ class OperatorErrorStats:
     """
     operator: str
     nil_errors: int = 0
+    bad_call_errors: int = 0
     bad_exchange_errors: int = 0
     unique_errors: int = 0
     total_errors: int = 0
     total_qsos: int = 0
     error_percentage: float = 0.0
-    
+    band_stats: Dict[str, BandErrorStats] = field(default_factory=dict)
+
     def __str__(self) -> str:
-        """
-        Return a string representation of the operator's error statistics.
-        
-        Returns:
-            A string representation of the operator's error statistics
-        """
         return (f"Operator: {self.operator}, "
                 f"NIL: {self.nil_errors}, "
+                f"Bad Call: {self.bad_call_errors}, "
                 f"Bad Exchange: {self.bad_exchange_errors}, "
                 f"Unique: {self.unique_errors}, "
                 f"Total Errors: {self.total_errors}, "

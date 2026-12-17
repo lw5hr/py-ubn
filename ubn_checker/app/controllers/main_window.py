@@ -21,18 +21,12 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QClipboard
 
-# Import reportlab for PDF generation
-from reportlab.lib.pagesizes import letter
-from reportlab.lib import colors
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.units import inch
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer, Image
-
 from ..views.main_window_ui import MainWindowUI
 from ..parsers.ubn_reader import UbnReader
 from ..parsers.adif_reader import AdifReader
 from ..models.ubn_result import UbnResult
 from ..utils.sharing import copy_to_clipboard, open_containing_folder, share_via_email
+from ..utils.ai_error_analyzer import AIErrorAnalyzer
 
 
 class MainWindow(QMainWindow):
@@ -55,6 +49,9 @@ class MainWindow(QMainWindow):
         self.adif_file_path = None
         self.last_exported_file = None  # Track the most recently exported file
         
+        # Initialize AI error analyzer
+        self.ai_analyzer = AIErrorAnalyzer()
+
         # Set up the UI
         self.ui = MainWindowUI()
         self.ui.setup_ui(self)
@@ -191,7 +188,20 @@ class MainWindow(QMainWindow):
         
         # Update operator stats table
         self.ui.update_operator_stats_table(self.ubn_result.operator_stats)
-        
+
+        # Update error QSO tab
+        self.ui.update_qso_table(self.ubn_result.error_qsos)
+
+        # Update lost multipliers tab
+        self.ui.update_lost_mults_tab(self.ubn_result.lost_multipliers)
+
+        # Update Run vs Inband tab (data comes from ADIF QSOs)
+        self.ui.update_station_tab(self._compute_station_stats(self.qsos))
+
+        # Update by-band report
+        self.ui.update_band_report_table(self.ubn_result.operator_stats)
+        self.ui.update_band_report_chart(self.ubn_result.operator_stats)
+
         # Update UBN file summary if available
         if hasattr(self, 'ubn_summary') and self.ubn_summary:
             print(f"DEBUG: UBN Summary found - Raw QSOs: {self.ubn_summary.raw_qso}, Final QSOs: {self.ubn_summary.final_qso}")
@@ -230,35 +240,70 @@ class MainWindow(QMainWindow):
         self.ui.tab_widget.setCurrentIndex(0)
     
     def _fix_qso_counts(self):
-        """Fix QSO counts to match actual QSOs from ADIF file, not inflated counts."""
-        # Count actual QSOs by operator from the ADIF file
+        """
+        Set each operator's QSO count from the ADIF file, excluding dupes.
+
+        The UBN report's "Raw QSO" count does not include duplicates, so the
+        error percentage must use the same base: a dupe (same call, band and
+        mode as an earlier QSO) is not counted for anyone. The first QSO in
+        time order is the one that counts.
+        """
+        from ..models.operator_error_stats import OperatorErrorStats
+        from ..models.band_error_stats import BandErrorStats
+
+        from ..models.qso import unique_qsos
+
         actual_qso_counts = {}
-        for qso in self.qsos:
+        band_qso_counts = {}  # {operator: {band: count}}
+        for qso in unique_qsos(self.qsos):  # dupes are not counted, like in the UBN report
             actual_qso_counts[qso.operator] = actual_qso_counts.get(qso.operator, 0) + 1
-        
-        # Update the UBN result with correct counts
+            band_qso_counts.setdefault(qso.operator, {})
+            band = qso.band.upper() if qso.band else "UNK"
+            band_qso_counts[qso.operator][band] = band_qso_counts[qso.operator].get(band, 0) + 1
+
         self.ubn_result.total_by_op = actual_qso_counts.copy()
-        
-        # Update operator stats with correct QSO counts
+
         for operator, count in actual_qso_counts.items():
-            if operator in self.ubn_result.operator_stats:
-                self.ubn_result.operator_stats[operator].total_qsos = count
-            else:
-                # Create operator stats if missing
-                from ..models.operator_error_stats import OperatorErrorStats
+            if operator not in self.ubn_result.operator_stats:
                 self.ubn_result.operator_stats[operator] = OperatorErrorStats(
-                    operator=operator,
-                    total_qsos=count
+                    operator=operator, total_qsos=count
                 )
-        
+            else:
+                self.ubn_result.operator_stats[operator].total_qsos = count
+
+            # Populate band QSO counts and recalculate band error rates
+            op_stats = self.ubn_result.operator_stats[operator]
+            for band, qso_count in band_qso_counts.get(operator, {}).items():
+                if band not in op_stats.band_stats:
+                    op_stats.band_stats[band] = BandErrorStats(band=band)
+                op_stats.band_stats[band].total_qsos = qso_count
+                op_stats.band_stats[band].recalculate(count)  # % based on operator total QSOs
+
         print(f"DEBUG: Fixed QSO counts - {actual_qso_counts}")
     
 
+    def _compute_station_stats(self, qsos):
+        """Return {operator: {"Run": int, "Inband": int}} from ADIF QSOs."""
+        stats = {}
+        for qso in qsos:
+            op = qso.operator
+            sid = (qso.station_id or "").upper()
+            if sid.startswith("INBAND"):
+                kind = "Inband"
+            elif sid.startswith("RUN"):
+                kind = "Run"
+            else:
+                continue  # skip QSOs with no station id (not a multi-op log)
+            if op not in stats:
+                stats[op] = {"Run": 0, "Inband": 0}
+            stats[op][kind] += 1
+        return stats
+
     def update_ui_with_qsos(self, qsos):
         """Update the UI with the QSOs."""
-        # Update QSO table
-        self.ui.update_qso_table(qsos)
-        
+        # Clear error QSO table until a UBN file is loaded
+        self.ui.update_qso_table([])
+
         # Get QSOs by operator for pie chart
         operator_qsos = {}
         for qso in qsos:
@@ -266,6 +311,9 @@ class MainWindow(QMainWindow):
 
         # Update summary pie chart with QSOs by operator (show totals instead of percentages initially)
         self.ui.update_pie_chart_with_totals(operator_qsos)
+
+        # Update Run vs Inband tab
+        self.ui.update_station_tab(self._compute_station_stats(qsos))
 
     def show_about_dialog(self):
         """Show the about dialog."""
@@ -359,6 +407,9 @@ class MainWindow(QMainWindow):
             # Update bad exchanges chart
             self.ui.update_bad_exchanges_chart(self.ubn_result.operator_stats)
 
+            # Update AI error analysis
+            self.update_ai_analysis()
+
     def export_to_csv(self):
         """Export the operator statistics to a CSV file."""
         # Check if data is available to export
@@ -389,6 +440,7 @@ class MainWindow(QMainWindow):
                     'Operator': stats.operator,
                     'Total QSOs': stats.total_qsos,
                     'NIL Errors': stats.nil_errors,
+                    'Bad Call Errors': stats.bad_call_errors,
                     'Bad Exchange Errors': stats.bad_exchange_errors,
                     'Unique Errors': stats.unique_errors,
                     'Total Errors': stats.total_errors,
@@ -462,6 +514,7 @@ class MainWindow(QMainWindow):
                     'Operator': stats.operator,
                     'Total QSOs': stats.total_qsos,
                     'NIL Errors': stats.nil_errors,
+                    'Bad Call Errors': stats.bad_call_errors,
                     'Bad Exchange Errors': stats.bad_exchange_errors,
                     'Unique Errors': stats.unique_errors,
                     'Total Errors': stats.total_errors,
@@ -499,8 +552,7 @@ class MainWindow(QMainWindow):
             )
             
     def export_to_pdf(self):
-        """Export the operator statistics to a PDF file."""
-        # Check if data is available to export
+        """Export the log-checking report to a PDF file."""
         if not self.ubn_result:
             QMessageBox.warning(
                 self,
@@ -508,162 +560,50 @@ class MainWindow(QMainWindow):
                 "No UBN data available to export. Please load a UBN file first."
             )
             return
-            
-        # Open a file dialog to let the user choose where to save the file
+
+        default_name = ""
+        if self.current_file_path:
+            base = os.path.splitext(os.path.basename(self.current_file_path))[0]
+            default_name = os.path.join(os.path.dirname(self.current_file_path),
+                                        f"{base}-report.pdf")
+
         file_path, _ = QFileDialog.getSaveFileName(
             self,
             "Export to PDF",
-            "",
+            default_name,
             "PDF Files (*.pdf);;All Files (*)"
         )
-        
         if not file_path:
             return  # User cancelled
-            
+
         try:
-            # Create a PDF document
-            doc = SimpleDocTemplate(file_path, pagesize=letter)
-            
-            # Create a list to hold the elements of the PDF
-            elements = []
-            
-            # Get styles for paragraphs
-            styles = getSampleStyleSheet()
-            title_style = styles['Title']
-            heading_style = styles['Heading1']
-            normal_style = styles['Normal']
-            
-            # Add title
-            elements.append(Paragraph("UBN Checker Report", title_style))
-            elements.append(Spacer(1, 0.25 * inch))
-            
-            # Add date and time
-            current_datetime = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            elements.append(Paragraph(f"Generated on: {current_datetime}", normal_style))
-            elements.append(Spacer(1, 0.1 * inch))
-            
-            # Add file information
-            if hasattr(self, 'adif_file_path') and self.adif_file_path:
-                elements.append(Paragraph(f"ADIF File: {os.path.basename(self.adif_file_path)}", normal_style))
-            if hasattr(self, 'current_file_path') and self.current_file_path:
-                elements.append(Paragraph(f"UBN File: {os.path.basename(self.current_file_path)}", normal_style))
-            elements.append(Spacer(1, 0.25 * inch))
-            
-            # Add summary section
-            elements.append(Paragraph("Summary", heading_style))
-            elements.append(Spacer(1, 0.1 * inch))
-            
-            # Calculate summary data
-            total_qsos = sum(self.ubn_result.total_by_op.values())
-            total_errors = sum(op_stats.total_errors for op_stats in self.ubn_result.operator_stats.values())
-            error_percentage = (total_errors / total_qsos * 100) if total_qsos > 0 else 0
-            
-            # Add summary data
-            summary_data = [
-                ["Total QSOs:", str(total_qsos)],
-                ["Total Errors:", str(total_errors)],
-                ["Error Percentage:", f"{error_percentage:.2f}%"]
-            ]
-            
-            # Create summary table
-            summary_table = Table(summary_data, colWidths=[2 * inch, 1.5 * inch])
-            summary_table.setStyle(TableStyle([
-                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-                ('BACKGROUND', (0, 0), (0, -1), colors.lightgrey),
-                ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
-                ('FONTNAME', (0, 0), (-1, -1), 'Helvetica-Bold'),
-                ('FONTSIZE', (0, 0), (-1, -1), 10),
-                ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
-                ('TOPPADDING', (0, 0), (-1, -1), 6),
-            ]))
-            elements.append(summary_table)
-            elements.append(Spacer(1, 0.25 * inch))
-            
-            # Add operator statistics section
-            elements.append(Paragraph("Operator Statistics", heading_style))
-            elements.append(Spacer(1, 0.1 * inch))
-            
-            # Create data for operator statistics table
-            operator_data = [
-                ["Operator", "Total QSOs", "NIL Errors", "Bad Exchange", "Unique", "Total Errors", "Error %"]
-            ]
-            
-            # Sort operators by error percentage (highest first)
-            sorted_operators = sorted(
-                self.ubn_result.operator_stats.items(),
-                key=lambda x: x[1].error_percentage,
-                reverse=True
+            from ..reports import build_pdf_report
+
+            self.ui.show_progress("Building PDF report...")
+            QApplication.processEvents()
+            build_pdf_report(
+                file_path,
+                self.ubn_result,
+                self.ubn_summary,
+                self.qsos,
+                ubn_path=self.current_file_path,
+                adif_path=self.adif_file_path,
             )
-            
-            # Add data for each operator
-            for operator, stats in sorted_operators:
-                operator_data.append([
-                    operator,
-                    str(stats.total_qsos),
-                    str(stats.nil_errors),
-                    str(stats.bad_exchange_errors),
-                    str(stats.unique_errors),
-                    str(stats.total_errors),
-                    f"{stats.error_percentage:.2f}%"
-                ])
-            
-            # Create operator statistics table
-            operator_table = Table(operator_data, repeatRows=1)
-            operator_table.setStyle(TableStyle([
-                ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-                ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-                ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-                ('FONTSIZE', (0, 0), (-1, -1), 8),
-                ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-                ('TOPPADDING', (0, 0), (-1, -1), 3),
-            ]))
-            elements.append(operator_table)
-            elements.append(Spacer(1, 0.25 * inch))
-            
-            # Add invalid callsigns section if there are any
-            if self.ubn_result.invalid_calls:
-                elements.append(Paragraph("Invalid Callsigns", heading_style))
-                elements.append(Spacer(1, 0.1 * inch))
-                
-                # Create data for invalid callsigns table
-                invalid_calls_data = [["Invalid Callsign"]]
-                for call in sorted(self.ubn_result.invalid_calls):
-                    invalid_calls_data.append([call])
-                
-                # Create invalid_calls table
-                invalid_calls_table = Table(invalid_calls_data, repeatRows=1)
-                invalid_calls_table.setStyle(TableStyle([
-                    ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
-                    ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-                    ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
-                    ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-                    ('FONTSIZE', (0, 0), (-1, -1), 8),
-                    ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-                    ('TOPPADDING', (0, 0), (-1, -1), 3),
-                ]))
-                elements.append(invalid_calls_table)
-            
-            # Build the PDF document
-            doc.build(elements)
-            
-            # Update last exported file
             self.last_exported_file = file_path
-            
-            # Show success message
+            self.ui.hide_progress()
             QMessageBox.information(
                 self,
                 "Export Successful",
-                f"Data exported to:\n{file_path}"
+                f"Report exported to:\n{file_path}"
             )
-                
         except Exception as e:
+            self.ui.hide_progress()
             QMessageBox.critical(
                 self,
                 "Export Error",
-                f"Failed to export data: {str(e)}"
+                f"Failed to export report: {str(e)}"
             )
-            
+
     def share_via_email(self):
         """Share the last exported file via email."""
         share_via_email(self, self.last_exported_file)
@@ -684,6 +624,7 @@ class MainWindow(QMainWindow):
             # Parse ADIF file
             self.ui.show_progress("Parsing ADIF file...", 30)
             self.qsos = self.adif_reader.read_file(file_path)
+            self.adif_file_path = file_path
 
             self.ui.show_progress("Processing QSOs...", 60)
             print(f"Loaded {len(self.qsos)} QSOs from ADIF file")
@@ -691,9 +632,8 @@ class MainWindow(QMainWindow):
             # Update file label
             self.ui.update_file_label(file_path)
 
-            # Update QSO table
             self.ui.show_progress("Updating tables...", 80)
-            self.ui.update_qso_table(self.qsos)
+            self.ui.update_qso_table([])  # cleared until UBN file is loaded
 
             # Count QSOs by operator and update pie chart with total counts
             operator_qsos = {}
@@ -732,6 +672,7 @@ class MainWindow(QMainWindow):
             # Parse UBN file
             self.ui.show_progress("Parsing UBN file...", 30)
             self.ubn_result, self.ubn_summary = self.ubn_reader.read_ubn_file(file_path, self.qsos)
+            self.current_file_path = file_path
 
             self.ui.show_progress("Fixing QSO counts...", 50)
             # Fix QSO counts to match actual ADIF data
@@ -801,6 +742,19 @@ class MainWindow(QMainWindow):
         # Update operator stats table
         self.ui.update_operator_stats_table(self.ubn_result.operator_stats)
 
+        # Update error QSO tab
+        self.ui.update_qso_table(self.ubn_result.error_qsos)
+
+        # Update lost multipliers tab
+        self.ui.update_lost_mults_tab(self.ubn_result.lost_multipliers)
+
+        # Update Run vs Inband tab
+        self.ui.update_station_tab(self._compute_station_stats(self.qsos))
+
+        # Update by-band report
+        self.ui.update_band_report_table(self.ubn_result.operator_stats)
+        self.ui.update_band_report_chart(self.ubn_result.operator_stats)
+
         # Update UBN file summary if available
         if self.ubn_summary:
             print(f"DEBUG: UBN Summary found - Raw QSOs: {self.ubn_summary.raw_qso}, Final QSOs: {self.ubn_summary.final_qso}")
@@ -837,3 +791,28 @@ class MainWindow(QMainWindow):
 
         # Switch to the summary tab to show the UBN results
         self.ui.tab_widget.setCurrentIndex(0)
+
+    def update_ai_analysis(self):
+        """Update the AI error analysis tab with operator error patterns."""
+        if not self.ubn_result or not self.ubn_result.operator_stats:
+            return
+
+        try:
+            # Perform AI analysis on operator errors
+            analysis_results = self.ai_analyzer.analyze_operator_errors(
+                self.ubn_result.operator_stats,
+                self.ubn_result
+            )
+
+            # Generate summary report
+            summary_report = self.ai_analyzer.generate_summary_report(analysis_results)
+
+            # Update UI with analysis results
+            self.ui.update_ai_error_analysis(analysis_results, summary_report)
+
+            print(f"DEBUG: AI Analysis completed for {len(analysis_results)} operators")
+
+        except Exception as e:
+            print(f"ERROR: Failed to update AI analysis: {str(e)}")
+            import traceback
+            traceback.print_exc()
