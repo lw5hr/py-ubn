@@ -53,6 +53,7 @@ class Qso:
     state: Optional[str] = None
     qth_locator: Optional[str] = None
     contest_id: Optional[str] = None
+    station_id: Optional[str] = None   # e.g. RUN1, RUN2, INBAND1
     worked_also: List["Qso"] = field(default_factory=list)
     freq: Optional[str] = None
     
@@ -73,3 +74,22 @@ class Qso:
             A string representation of the QSO
         """
         return f"{self.frequency},{self.mode},{self.date},{self.time},{self.call},{self.operator}"
+
+
+def unique_qsos(qsos: List["Qso"]) -> List["Qso"]:
+    """
+    Return the QSOs without dupes, in time order.
+
+    A dupe is a QSO with the same call, band and mode as an earlier one; only the
+    first QSO counts. This matches the UBN report's "Raw QSO" count, which does
+    not include duplicates.
+    """
+    seen = set()
+    result = []
+    for qso in sorted(qsos, key=lambda q: (q.date, q.time)):
+        key = (qso.call.upper(), str(qso.band).upper(), str(qso.mode).upper())
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(qso)
+    return result

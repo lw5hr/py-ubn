@@ -24,6 +24,11 @@ Contest organizers provide UBN reports to help operators improve their accuracy.
 - **QSO Distribution**: Display QSO distribution by operator
 - **Error Analysis**: Breakdown of different error types (NIL, Bad Exchange, Unique)
 - **Visualization**: Charts and graphs to visualize error patterns
+- **🆕 AI Error Analysis**: Intelligent error pattern recognition with actionable recommendations
+  - Operator performance assessment with severity levels
+  - Personalized improvement recommendations
+  - Error pattern identification and risk factor analysis
+  - Visual analytics dashboard
 
 ## Requirements
 
@@ -99,13 +104,29 @@ python test_files.py
 ## Usage Guide
 
 1. **Start the application** using one of the methods described above
-2. **Load a UBN file** using the "Open UBN File" button or menu option
-3. **Load an ADIF file** (optional) using the "Open ADIF File" button or menu option
+2. **Load an ADIF file** using the "Open ADIF File" menu option (File → Open ADIF File)
+3. **Load a UBN file** using the "Open UBN File" menu option (File → Open UBN File)
 4. **View the results** in the various tabs:
-   - Summary tab shows overall statistics
-   - Operators tab shows error breakdown by operator
-   - QSOs tab shows individual QSO details
-   - Charts tab shows visual representations of the data
+   - **Summary** tab shows overall statistics from the UBN file
+   - **Operator Stats** tab shows error breakdown by operator
+   - **QSOs** tab shows individual QSO details from your log
+   - **Visualization** tab shows charts and graphs
+   - **🆕 AI Error Analysis** tab shows intelligent error analysis with recommendations
+
+### AI Error Analysis Tab
+
+The AI Error Analysis feature provides intelligent insights into operator performance:
+
+- **Summary Dashboard**: Quick overview showing total operators, errors, and average error rate
+- **Operator Analysis Table**: Detailed breakdown with:
+  - Error counts and rates (color-coded by severity)
+  - Dominant error type identification
+  - Severity levels (Excellent, Good, Moderate, High, Critical)
+  - Personalized recommendations for improvement
+- **Error Distribution Chart**: Visual representation of error types across all operators
+
+**Quick Start**: See [AI Quick Start Guide](docs/AI_QUICK_START.md) for details.
+**Full Documentation**: See [AI Error Analysis Guide](docs/ai_error_analysis_guide.md) for comprehensive information.
 
 ## Troubleshooting
 

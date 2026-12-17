@@ -78,7 +78,8 @@ class AdifParser:
             itu_zone=fields.get('MY_ITU_ZONE'),
             state=fields.get('STATE'),
             qth_locator=fields.get('MY_GRIDSQUARE'),
-            contest_id=fields.get('CONTEST_ID')
+            contest_id=fields.get('CONTEST_ID'),
+            station_id=fields.get('APP_DXLOG_STNID'),
         )
         
     def _extract_fields(self, line: str) -> Dict[str, str]:

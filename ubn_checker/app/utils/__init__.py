@@ -20,6 +20,7 @@ Author: LW5HR
 # Import from new locations to maintain backward compatibility
 from ..parsers import AdifParser, AdifReader, UbnReader
 from ..persistence import Database
+from .ai_error_analyzer import AIErrorAnalyzer
 
 # Define what's available when using "from utils import *"
-__all__ = ['AdifParser', 'AdifReader', 'UbnReader', 'Database']
+__all__ = ['AdifParser', 'AdifReader', 'UbnReader', 'Database', 'AIErrorAnalyzer']

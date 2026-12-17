@@ -12,6 +12,7 @@ Author: LW5HR
 
 import os
 import re
+from datetime import datetime
 from typing import List, Dict, Set, Optional, Tuple
 
 from ..models.qso import Qso
@@ -23,6 +24,17 @@ class UbnReader:
     Reader for UBN files.
     """
     
+    def _classify_station(self, station_id: Optional[str]) -> str:
+        """Return 'Run', 'Inband', or '' based on APP_DXLOG_STNID value."""
+        if not station_id:
+            return ""
+        sid = station_id.upper()
+        if sid.startswith("INBAND"):
+            return "Inband"
+        if sid.startswith("RUN"):
+            return "Run"
+        return ""
+
     def _frequency_to_band(self, frequency: str) -> str:
         """
         Convert a frequency value to a band designation.
@@ -65,23 +77,83 @@ class UbnReader:
         except (ValueError, TypeError):
             # If frequency can't be converted to int, return as is
             return str(frequency)
-    
+
+    # Maximum difference (minutes) between the UBN time and the ADIF time
+    # for a QSO to be considered the same contact.
+    TIME_TOLERANCE_MINUTES = 2
+
+    def _find_qso(self, qso_dict: Dict[str, List[Qso]], calls: List[str],
+                  freq: str, band: str, date_str: str, time_str: str) -> Optional[Qso]:
+        """
+        Find the ADIF QSO that a UBN line refers to.
+
+        For each candidate call (in order), prefer the QSO on the same band whose
+        date/time is closest to the UBN line, within TIME_TOLERANCE_MINUTES.
+        If none is that close, fall back to the closest QSO on the same band,
+        then to the closest QSO on any band. Matching by time matters when the
+        same call was worked more than once on a band (e.g. dupes by different
+        operators): the first QSO found is not necessarily the right one.
+
+        Args:
+            qso_dict: QSOs indexed by call
+            calls: Calls to try, in order (logged call, then correct call)
+            freq: The frequency field from the UBN line (kHz)
+            band: The band derived from that frequency
+            date_str: UBN date, YYYY-MM-DD
+            time_str: UBN time, HHMM
+
+        Returns:
+            The matching Qso, or None if no QSO with any of the calls exists
+        """
+        try:
+            ubn_dt = datetime.strptime(f"{date_str} {time_str}", "%Y-%m-%d %H%M")
+        except ValueError:
+            ubn_dt = None
+
+        def distance(qso: Qso) -> float:
+            if ubn_dt is None:
+                return 0.0
+            try:
+                qso_dt = datetime.combine(qso.date, qso.time).replace(second=0, microsecond=0)
+            except (TypeError, AttributeError):
+                return float("inf")
+            return abs((qso_dt - ubn_dt).total_seconds()) / 60
+
+        tolerance = self.TIME_TOLERANCE_MINUTES
+        fallback = None
+        for call in calls:
+            candidates = qso_dict.get(call) if call else None
+            if not candidates:
+                continue
+            same_band = [q for q in candidates
+                         if str(q.band).upper() in (band.upper(), str(freq).upper())]
+            if same_band:
+                best = min(same_band, key=distance)
+                if distance(best) <= tolerance:
+                    return best
+                if fallback is None:
+                    fallback = best
+            elif fallback is None:
+                fallback = min(candidates, key=distance)
+        return fallback
+
     def __init__(self):
         """
         Initialize the UBN reader.
         """
         # Regular expressions to match different sections of the UBN report - Made more flexible
-        # Original: self.nil_pattern = re.compile(r'^\s*(\d+)\s+PH\s+(\d{4}-\d{2}-\d{2})\s+(\d{4})\s+LP1H\s+(\d+)\s+(\S+)\s+(\d+)')
-        # More flexible pattern that can handle variations in the format
-        self.nil_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\d+)\s+(\S+)\s+(\d+)')
+        # nil_pattern: freq mode date time our_call our_exchange their_call their_exchange
+        # Exchange fields use (\S+) to support both numeric serials (WPX) and state/province codes (ARRL)
+        self.nil_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\S+)\s+(\S+)\s+(\S+)')
         
-        # Original: self.incorrect_call_pattern = re.compile(r'^\s*(\d+)\s+PH\s+(\d{4}-\d{2}-\d{2})\s+(\d{4})\s+LP1H\s+(\d+)\s+(\S+)\s+(\d+)\s+correct\s+(\S+)')
-        # More flexible pattern that can handle variations in the format
-        self.incorrect_call_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\d+)\s+(\S+)\s+(\d+)\s+(?:correct|should\s+be)\s+(\S+)')
+        # incorrect_call_pattern: matches lines that have a known correct call at the end
+        self.incorrect_call_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\S+)\s+(\S+)\s+(\S+)\s+(?:correct|should\s+be)\s+(\S+)')
         
-        # Original: self.incorrect_exchange_pattern = re.compile(r'^\s*(\d+)\s+PH\s+(\d{4}-\d{2}-\d{2})\s+(\d{4})\s+LP1H\s+(\d+)\s+(\S+)\s+(\d+)\s+correct\s+(\d+)')
-        # More flexible pattern that can handle variations in the format
-        self.incorrect_exchange_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\d+)\s+(\S+)\s+(\d+)\s+(?:correct|should\s+be)\s+(\d+)')
+        # incorrect_call_only_pattern: matches lines where no correct call is provided
+        self.incorrect_call_only_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\S+)\s+(\S+)\s+(\S+)\s+incorrect\s+(?:call|exchange)')
+        
+        # incorrect_exchange_pattern: exchange fields use (\S+) to support both digits (WPX) and state codes (ARRL)
+        self.incorrect_exchange_pattern = re.compile(r'^\s*(\d+)\s+\w+\s+(\S+)\s+(\d+)\s+\w+\s+(\S+)\s+(\S+)\s+(\S+)\s+(?:correct|should\s+be)\s+(\S+)')
         
         # Patterns to extract operator information - Made more flexible
         # Original: self.operators_pattern = re.compile(r'Operators:\s+(.*)')
@@ -113,6 +185,28 @@ class UbnReader:
         self.nil_section_markers = ["Not In Log", "NOT IN LOG", "NIL", "Not-in-log", "QSOs not in log"]
         self.incorrect_call_section_markers = ["Incorrect Call", "INCORRECT CALL", "Bad Call", "BAD CALL", "Wrong Call", "WRONG CALL"]
         self.incorrect_exchange_section_markers = ["Incorrect Exchange", "INCORRECT EXCHANGE", "Incorrect Exchange Information", "Bad Exchange", "BAD EXCHANGE", "Wrong Exchange", "WRONG EXCHANGE"]
+
+        # Sections that appear AFTER the error sections (informational only).
+        # When encountered, stop counting errors so they don't bleed into these sections.
+        # Both ARRL and WPX have "Stations Copying ... Incorrectly" sections with
+        # "correct XXX" lines that would otherwise match exchange/call patterns.
+        self.non_error_section_markers = [
+            "unique calls",           # "Unique Calls Receiving Credit"
+            "multipliers by band",    # ARRL multiplier list
+            "multipliers",            # WPX multiplier list (order matters: check longer first)
+            "band change violations", # WPX multi-op rule
+            "stations copying",       # "Stations Copying LP1H Exchange Incorrectly", etc.
+            "stations receiving",     # "Stations Receiving Not In Log From LP1H"
+        ]
+
+        # Lost Multipliers section markers (handled separately from non_error_section_markers)
+        self.lost_mult_section_markers = ["lost multipliers"]
+
+        # Pattern for Lost Multiplier lines — same structure as error QSO lines
+        # freq  mode  date  time  our_call  our_exchange  their_call  their_exchange  rest
+        self.lost_mult_pattern = re.compile(
+            r'^\s*(\d+)\s+(\w+)\s+(\S+)\s+(\d+)\s+\S+\s+(\S+)\s+(\S+)\s+(\S+)\s+(.*)'
+        )
         
     def parse_summary_section(self, file_path: str) -> UbnSummary:
         """
@@ -189,7 +283,22 @@ class UbnReader:
                 'final_score': [
                     re.compile(r'(\d+)\s+Final\s+score', re.IGNORECASE),
                     re.compile(r'Final\s+score[:\s]+(\d+)', re.IGNORECASE)
-                ]
+                ],
+                'raw_mults': [
+                    re.compile(r'(\d+)\s+Raw\s+mults', re.IGNORECASE)
+                ],
+                'final_mults': [
+                    re.compile(r'(\d+)\s+Final\s+mults', re.IGNORECASE)
+                ],
+                'duplicates_removed': [
+                    re.compile(r'(\d+)\s+\([^)]*\)\s+duplicates\s+removed', re.IGNORECASE)
+                ],
+                'calls_unique': [
+                    re.compile(r'(\d+)\s+\([^)]*\)\s+calls\s+unique', re.IGNORECASE)
+                ],
+                'missing_exchanges': [
+                    re.compile(r'(\d+)\s+\([^)]*\)\s+missing\s+exchanges', re.IGNORECASE)
+                ],
             }
 
             # Count error sections to populate summary
@@ -206,26 +315,41 @@ class UbnReader:
                 if not line:
                     continue
 
-                # Check for section markers
-                if any(marker.lower() in line.lower() for marker in self.nil_section_markers):
-                    current_section = "nil"
-                    continue
-                elif any(marker.lower() in line.lower() for marker in self.incorrect_call_section_markers):
-                    current_section = "incorrect_call"
-                    continue
-                elif any(marker.lower() in line.lower() for marker in self.incorrect_exchange_section_markers):
-                    current_section = "incorrect_exchange"
-                    continue
-                elif any(marker.lower() in line.lower() for marker in summary_markers):
-                    current_section = "summary"
-                    continue
+                # Check for section markers - guard against data lines (ARRL lines with
+                # "incorrect call" at the end would otherwise falsely re-trigger detection).
+                # Also exclude "Stations Receiving Not In Log..." headers from nil detection.
+                is_qso_line = bool(re.match(r'^\s*\d+\s+\w+\s+\d{4}-\d{2}-\d{2}', line))
+                if not is_qso_line:
+                    line_lower = line.lower()
+                    # Nil: exclude lines that contain "stations" to avoid matching
+                    # "Stations Receiving Not In Log From LP1H" section headers
+                    if (any(marker.lower() in line_lower for marker in self.nil_section_markers)
+                            and 'stations' not in line_lower):
+                        current_section = "nil"
+                        continue
+                    elif any(marker.lower() in line_lower for marker in self.incorrect_call_section_markers):
+                        current_section = "incorrect_call"
+                        continue
+                    elif any(marker.lower() in line_lower for marker in self.incorrect_exchange_section_markers):
+                        current_section = "incorrect_exchange"
+                        continue
+                    elif any(marker.lower() in line_lower for marker in summary_markers):
+                        current_section = "summary"
+                        continue
+                    elif any(marker in line_lower for marker in self.non_error_section_markers):
+                        current_section = "other"
+                        continue
 
                 # Count errors in each section
                 if current_section == "nil" and self.nil_pattern.match(line):
                     nil_count += 1
-                elif current_section == "incorrect_call" and self.incorrect_call_pattern.match(line):
+                elif current_section == "incorrect_call" and (
+                        self.incorrect_call_pattern.match(line) or
+                        self.incorrect_call_only_pattern.match(line)):
                     incorrect_call_count += 1
-                elif current_section == "incorrect_exchange" and self.incorrect_exchange_pattern.match(line):
+                elif current_section == "incorrect_exchange" and (
+                        self.incorrect_exchange_pattern.match(line) or
+                        self.incorrect_call_only_pattern.match(line)):
                     incorrect_exchange_count += 1
 
             # Set error counts from our parsing
@@ -257,10 +381,18 @@ class UbnReader:
                     print(f"DEBUG: Could not find {field}")
 
             # Calculate error rate if we have the data
-            if summary.final_qso > 0:
+            # UBN files define error rate as errors / raw_qso (not final_qso)
+            if summary.raw_qso > 0:
                 total_errors = summary.not_in_log + summary.incorrect_calls + summary.incorrect_exchanges
-                summary.error_rate = (total_errors / summary.final_qso) * 100
+                summary.error_rate = (total_errors / summary.raw_qso) * 100
                 print(f"DEBUG: Calculated error rate: {summary.error_rate:.2f}%")
+
+            # Score reduction is a percentage with decimals, e.g. "6.5% score reduction"
+            m = re.search(r'(\d+(?:\.\d+)?)%\s+score\s+reduction', summary_section, re.IGNORECASE)
+            if m:
+                summary.score_reduction = float(m.group(1))
+            elif summary.raw_score > 0 and summary.final_score > 0:
+                summary.score_reduction = (summary.raw_score - summary.final_score) / summary.raw_score * 100
 
             print(f"DEBUG: Final summary - Raw QSOs: {summary.raw_qso}, Final QSOs: {summary.final_qso}")
             print(f"DEBUG: Scores - Raw: {summary.raw_score}, Final: {summary.final_score}")
@@ -286,6 +418,8 @@ class UbnReader:
         """
         result = UbnResult()
         summary = self.parse_summary_section(file_path)
+        from ..models.error_qso import ErrorQso
+        from ..models.lost_multiplier import LostMultiplier
 
         # Create a dictionary of QSOs by callsign for faster lookup
         qso_dict = {}
@@ -322,22 +456,35 @@ class UbnReader:
                         operators = operators_match.group(1).split()
                         continue
                     
-                    # Check for section headers - Using the more flexible section markers
-                    # Check for NIL section markers
-                    if any(marker.lower() in line.lower() for marker in self.nil_section_markers):
-                        current_section = "nil"
-                        print(f"DEBUG: Found NIL section: {line}")
-                        continue
-                    # Check for incorrect call section markers
-                    elif any(marker.lower() in line.lower() for marker in self.incorrect_call_section_markers):
-                        current_section = "incorrect_call"
-                        print(f"DEBUG: Found incorrect call section: {line}")
-                        continue
-                    # Check for incorrect exchange section markers
-                    elif any(marker.lower() in line.lower() for marker in self.incorrect_exchange_section_markers):
-                        current_section = "incorrect_exchange"
-                        print(f"DEBUG: Found incorrect exchange section: {line}")
-                        continue
+                    # Check for section headers - only on non-data lines.
+                    # Data lines start with a frequency (digits) + mode + date; they must not
+                    # be mistaken for section headers even if they contain words like
+                    # "incorrect call" at the end (ARRL format).
+                    # Also exclude "Stations Receiving Not In Log..." from nil detection.
+                    is_qso_line = bool(re.match(r'^\s*\d+\s+\w+\s+\d{4}-\d{2}-\d{2}', line))
+                    if not is_qso_line:
+                        line_lower = line.lower()
+                        if (any(marker.lower() in line_lower for marker in self.nil_section_markers)
+                                and 'stations' not in line_lower):
+                            current_section = "nil"
+                            print(f"DEBUG: Found NIL section: {line}")
+                            continue
+                        elif any(marker.lower() in line_lower for marker in self.incorrect_call_section_markers):
+                            current_section = "incorrect_call"
+                            print(f"DEBUG: Found incorrect call section: {line}")
+                            continue
+                        elif any(marker.lower() in line_lower for marker in self.incorrect_exchange_section_markers):
+                            current_section = "incorrect_exchange"
+                            print(f"DEBUG: Found incorrect exchange section: {line}")
+                            continue
+                        elif any(marker in line_lower for marker in self.lost_mult_section_markers):
+                            current_section = "lost_multipliers"
+                            print(f"DEBUG: Found lost multipliers section: {line}")
+                            continue
+                        elif any(marker in line_lower for marker in self.non_error_section_markers):
+                            current_section = "other"
+                            print(f"DEBUG: Non-error section, stopping error counting: {line}")
+                            continue
                     
                     # Debug: Print current section and line if we're in a section
                     if current_section:
@@ -347,140 +494,153 @@ class UbnReader:
                     if current_section == "nil":
                         match = self.nil_pattern.match(line)
                         if match:
-                            print(f"DEBUG: Matched NIL pattern: {line}")
                             band, date, time, serial, call, exchange = match.groups()
-                            print(f"DEBUG: NIL match groups - band: {band}, date: {date}, time: {time}, serial: {serial}, call: {call}, exchange: {exchange}")
-                            
-                            # Find the operator who made this QSO by looking up in qso_dict
-                            found_operator = None
-                            if call in qso_dict:
-                                # Look for a QSO with matching criteria
-                                for qso in qso_dict[call]:
-                                    # Convert frequency to band for comparison
-                                    band_from_freq = self._frequency_to_band(band)
-                                    # Try multiple matching strategies
-                                    band_match = (str(qso.band).upper() == band_from_freq.upper() or 
-                                                str(qso.band).upper() == band.upper())
-                                    
-                                    if band_match:
-                                        found_operator = qso.operator
-                                        print(f"DEBUG: Found operator {found_operator} for NIL QSO with call {call} on band {band_from_freq}")
-                                        break
-                                
-                                # If no band match, just use the first QSO for this call
-                                # (since we have the correct callsign, the operator should be right)
-                                if not found_operator and qso_dict[call]:
-                                    found_operator = qso_dict[call][0].operator
-                                    print(f"DEBUG: Using first QSO operator {found_operator} for NIL QSO with call {call}")
+                            mode = line.split()[1] if len(line.split()) > 1 else ""
+                            band_from_freq = self._frequency_to_band(band)
 
-                            # Only assign error if we found a definitive match - NO RANDOM ASSIGNMENT
+                            found_qso = self._find_qso(qso_dict, [call], band, band_from_freq, date, time)
+                            found_operator = found_qso.operator if found_qso else None
+
                             if found_operator:
-                                print(f"DEBUG: Adding NIL error for operator: {found_operator}")
-                                result.add_nil(found_operator)
+                                result.add_nil(found_operator, band_from_freq)
                                 result.add_invalid_call(call)
+                                result.error_qsos.append(ErrorQso(
+                                    operator=found_operator, call=call,
+                                    band=band_from_freq, date=date, time=time,
+                                    mode=mode, error_type="NIL", exchange=exchange,
+                                    station=self._classify_station(found_qso.station_id if found_qso else None),
+                                ))
                             else:
-                                print(f"DEBUG: Could not find operator for NIL QSO with call {call} - this call is not in our ADIF file, skipping error assignment")
-                                # Still add to invalid calls but don't assign to any operator
                                 result.add_invalid_call(call)
                         else:
                             print(f"DEBUG: Failed to match NIL pattern: {line}")
-                    
+
                     elif current_section == "incorrect_call":
                         match = self.incorrect_call_pattern.match(line)
                         if match:
-                            print(f"DEBUG: Matched incorrect call pattern: {line}")
                             band, date, time, serial, call, exchange, correct_call = match.groups()
-                            print(f"DEBUG: Incorrect call match groups - band: {band}, date: {date}, time: {time}, serial: {serial}, call: {call}, exchange: {exchange}, correct_call: {correct_call}")
-                            
-                            # Find the operator who made this QSO by looking up in qso_dict
-                            found_operator = None
-                            # First try with the incorrect call
-                            if call in qso_dict:
-                                # Look for a QSO with matching criteria
-                                for qso in qso_dict[call]:
-                                    # Convert frequency to band for comparison
-                                    band_from_freq = self._frequency_to_band(band)
-                                    # Try multiple matching strategies
-                                    band_match = (str(qso.band).upper() == band_from_freq.upper() or 
-                                                str(qso.band).upper() == band.upper())
-                                    
-                                    if band_match:
-                                        found_operator = qso.operator
-                                        print(f"DEBUG: Found operator {found_operator} for incorrect call QSO with call {call} on band {band_from_freq}")
-                                        break
-                                
-                                # If no band match, just use the first QSO for this call
-                                if not found_operator and qso_dict[call]:
-                                    found_operator = qso_dict[call][0].operator
-                                    print(f"DEBUG: Using first QSO operator {found_operator} for incorrect call QSO with call {call}")
-                            
-                            # If not found, try with the correct call
-                            if not found_operator and correct_call in qso_dict:
-                                for qso in qso_dict[correct_call]:
-                                    # Convert frequency to band for comparison
-                                    band_from_freq = self._frequency_to_band(band)
-                                    # Try multiple matching strategies
-                                    band_match = (str(qso.band).upper() == band_from_freq.upper() or 
-                                                str(qso.band).upper() == band.upper())
-                                    
-                                    if band_match:
-                                        found_operator = qso.operator
-                                        print(f"DEBUG: Found operator {found_operator} for incorrect call QSO with correct call {correct_call} on band {band_from_freq}")
-                                        break
-                                
-                                # If no band match, just use the first QSO for this call
-                                if not found_operator and qso_dict[correct_call]:
-                                    found_operator = qso_dict[correct_call][0].operator
-                                    print(f"DEBUG: Using first QSO operator {found_operator} for incorrect call QSO with correct call {correct_call}")
-                            
-                            # Only assign error if we found a definitive match
+                            mode = line.split()[1] if len(line.split()) > 1 else ""
+                            band_from_freq = self._frequency_to_band(band)
+
+                            found_qso = self._find_qso(qso_dict, [call, correct_call], band,
+                                                       band_from_freq, date, time)
+                            found_operator = found_qso.operator if found_qso else None
+
                             if found_operator:
-                                print(f"DEBUG: Adding incorrect call error for operator: {found_operator}")
-                                result.add_nil(found_operator)  # Changed from add_bad_exchange to add_nil for incorrect calls
+                                result.add_bad_call(found_operator, band_from_freq)
                                 result.add_invalid_call(call)
+                                result.error_qsos.append(ErrorQso(
+                                    operator=found_operator, call=call,
+                                    band=band_from_freq, date=date, time=time,
+                                    mode=mode, error_type="Bad Call", exchange=exchange,
+                                    correct=correct_call,
+                                    station=self._classify_station(found_qso.station_id if found_qso else None),
+                                ))
                             else:
-                                print(f"DEBUG: Could not find operator for incorrect call QSO with call {call}, skipping error assignment")
-                                # Still add to invalid calls but don't assign to any operator
                                 result.add_invalid_call(call)
                         else:
-                            print(f"DEBUG: Failed to match incorrect call pattern: {line}")
-                    
+                            # Try the "incorrect call" only pattern (no correct call provided).
+                            match_only = self.incorrect_call_only_pattern.match(line)
+                            if match_only:
+                                band, date, time, serial, call, exchange = match_only.groups()
+                                mode = line.split()[1] if len(line.split()) > 1 else ""
+                                band_from_freq = self._frequency_to_band(band)
+                                found_qso = self._find_qso(qso_dict, [call], band, band_from_freq, date, time)
+                                found_operator = found_qso.operator if found_qso else None
+                                if found_operator:
+                                    result.add_bad_call(found_operator, band_from_freq)
+                                    result.add_invalid_call(call)
+                                    result.error_qsos.append(ErrorQso(
+                                        operator=found_operator, call=call,
+                                        band=band_from_freq, date=date, time=time,
+                                        mode=mode, error_type="Bad Call", exchange=exchange,
+                                        station=self._classify_station(found_qso.station_id if found_qso else None),
+                                    ))
+                                else:
+                                    result.add_invalid_call(call)
+                            else:
+                                print(f"DEBUG: Failed to match incorrect call pattern: {line}")
+
                     elif current_section == "incorrect_exchange":
                         match = self.incorrect_exchange_pattern.match(line)
                         if match:
-                            print(f"DEBUG: Matched incorrect exchange pattern: {line}")
                             band, date, time, serial, call, exchange, correct_exchange = match.groups()
-                            print(f"DEBUG: Incorrect exchange match groups - band: {band}, date: {date}, time: {time}, serial: {serial}, call: {call}, exchange: {exchange}, correct_exchange: {correct_exchange}")
-                            
-                            # Find the operator who made this QSO by looking up in qso_dict
-                            found_operator = None
-                            if call in qso_dict:
-                                # Look for a QSO with matching criteria
-                                for qso in qso_dict[call]:
-                                    # Convert frequency to band for comparison
-                                    band_from_freq = self._frequency_to_band(band)
-                                    # Try multiple matching strategies
-                                    band_match = (str(qso.band).upper() == band_from_freq.upper() or
-                                                str(qso.band).upper() == band.upper())
+                            mode = line.split()[1] if len(line.split()) > 1 else ""
+                            band_from_freq = self._frequency_to_band(band)
 
-                                    if band_match:
-                                        found_operator = qso.operator
-                                        print(f"DEBUG: Found operator {found_operator} for incorrect exchange QSO with call {call} on band {band_from_freq}")
-                                        break
+                            found_qso = self._find_qso(qso_dict, [call], band, band_from_freq, date, time)
+                            found_operator = found_qso.operator if found_qso else None
 
-                                # If no band match, just use the first QSO for this call
-                                if not found_operator and qso_dict[call]:
-                                    found_operator = qso_dict[call][0].operator
-                                    print(f"DEBUG: Using first QSO operator {found_operator} for incorrect exchange QSO with call {call}")
-
-                            # Only assign error if we found a definitive match
                             if found_operator:
-                                print(f"DEBUG: Adding incorrect exchange error for operator: {found_operator}")
-                                result.add_bad_exchange(found_operator)
+                                result.add_bad_exchange(found_operator, band_from_freq)
+                                result.error_qsos.append(ErrorQso(
+                                    operator=found_operator, call=call,
+                                    band=band_from_freq, date=date, time=time,
+                                    mode=mode, error_type="Bad Exchange", exchange=exchange,
+                                    correct=correct_exchange,
+                                    station=self._classify_station(found_qso.station_id if found_qso else None),
+                                ))
                             else:
                                 print(f"DEBUG: Could not find operator for incorrect exchange QSO with call {call}, skipping error assignment")
                         else:
-                            print(f"DEBUG: Failed to match incorrect exchange pattern: {line}")
+                            # Try the "incorrect exchange" only pattern (no correct value provided).
+                            match_only = self.incorrect_call_only_pattern.match(line)
+                            if match_only:
+                                band, date, time, serial, call, exchange = match_only.groups()
+                                mode = line.split()[1] if len(line.split()) > 1 else ""
+                                band_from_freq = self._frequency_to_band(band)
+                                found_qso = self._find_qso(qso_dict, [call], band, band_from_freq, date, time)
+                                found_operator = found_qso.operator if found_qso else None
+                                if found_operator:
+                                    result.add_bad_exchange(found_operator, band_from_freq)
+                                    result.error_qsos.append(ErrorQso(
+                                        operator=found_operator, call=call,
+                                        band=band_from_freq, date=date, time=time,
+                                        mode=mode, error_type="Bad Exchange", exchange=exchange,
+                                        station=self._classify_station(found_qso.station_id if found_qso else None),
+                                    ))
+                            else:
+                                print(f"DEBUG: Failed to match incorrect exchange pattern: {line}")
+
+                    elif current_section == "lost_multipliers":
+                        match = self.lost_mult_pattern.match(line)
+                        if match:
+                            freq, mode, date, time, our_exchange, logged_call, their_exchange, rest = match.groups()
+                            band_from_freq = self._frequency_to_band(freq)
+                            rest = rest.strip()
+
+                            # Parse reason and correct value from the trailing text
+                            rest_lower = rest.lower()
+                            if rest_lower.startswith("correct "):
+                                correct_call = rest[8:].strip()
+                                # A numeric correct value is a serial/zone, i.e. the
+                                # exchange was wrong, not the call.
+                                reason = "Incorrect Exchange" if correct_call.isdigit() else "Busted Call"
+                            elif "incorrect exchange" in rest_lower:
+                                reason = "Incorrect Exchange"
+                                correct_call = ""
+                            elif "not in log" in rest_lower:
+                                reason = "Not in Log"
+                                correct_call = ""
+                            else:
+                                reason = rest
+                                correct_call = ""
+
+                            # Find operator via ADIF lookup
+                            found_qso = self._find_qso(qso_dict, [logged_call, correct_call], freq,
+                                                       band_from_freq, date, time)
+                            found_operator = found_qso.operator if found_qso else None
+
+                            result.lost_multipliers.append(LostMultiplier(
+                                operator=found_operator or "",
+                                band=band_from_freq,
+                                date=date,
+                                time=time,
+                                mode=mode,
+                                logged_call=logged_call,
+                                correct_call=correct_call,
+                                reason=reason,
+                            ))
 
         except Exception as e:
             print(f"Error reading UBN file: {e}")
