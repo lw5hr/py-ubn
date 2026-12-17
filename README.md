@@ -2,7 +2,7 @@
 
 A tool for analyzing UBN (Unique, Bad, NIL) files from amateur radio contests and cross-referencing them with ADIF log files.
 
-![UBN Checker](https://img.shields.io/badge/UBN%20Checker-v0.0.1-blue)
+![UBN Checker](https://img.shields.io/badge/UBN%20Checker-v0.2.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.8%2B-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -17,18 +17,21 @@ Contest organizers provide UBN reports to help operators improve their accuracy.
 
 ## Features
 
-- **UBN Analysis**: Load and analyze UBN files containing error reports
-- **ADIF Integration**: Load and analyze ADIF files containing QSO data
-- **Cross-Checking**: Cross-check QSO data with error reports
-- **Operator Statistics**: Display statistics and visualizations of errors by operator
-- **QSO Distribution**: Display QSO distribution by operator
-- **Error Analysis**: Breakdown of different error types (NIL, Bad Exchange, Unique)
-- **Visualization**: Charts and graphs to visualize error patterns
-- **🆕 AI Error Analysis**: Intelligent error pattern recognition with actionable recommendations
-  - Operator performance assessment with severity levels
-  - Personalized improvement recommendations
-  - Error pattern identification and risk factor analysis
-  - Visual analytics dashboard
+- **Cross-checking**: every error in the UBN report (Not in Log, Bad Call, Bad Exchange) is matched to the QSO in your ADIF log by call, band and time, so it is credited to the operator who made it
+- **Accurate rates**: each operator's error rate is their errors ÷ their own QSOs, with dupes excluded, so the team rate matches the sponsor's summary
+- **Operators**: ranked table with errors by type and the difference from the team rate
+- **Bands**: heatmap of the error rate by operator and band, plus the detailed numbers
+- **Errors**: every error with its operator, band and time, with filters and search
+- **Lost multipliers**: which errors cost multipliers, and who made them
+- **Timeline**: error rate in 3-hour blocks over the contest
+- **Run vs Inband**: QSOs by station, for multi-op logs that record it
+- **Insights**: key findings and suggestions per operator (main error type, weakest band, how calls were busted). They come from fixed rules that compare each operator with the team, not from AI
+- **Exports**: PDF report, Excel workbook and CSV
+- **Light and dark theme**: follows Windows, or choose one in View → Theme
+
+## Download
+
+Windows users can download `UBN-Checker.exe` from the [Releases](https://github.com/lw5hr/py-ubn/releases) page. It runs without installing Python.
 
 ## Requirements
 
@@ -40,7 +43,7 @@ Contest organizers provide UBN reports to help operators improve their accuracy.
 
 1. Clone the repository:
    ```
-   git clone https://github.com/yourusername/py-ubn.git
+   git clone https://github.com/lw5hr/py-ubn.git
    cd py-ubn
    ```
 
@@ -97,36 +100,26 @@ Or to load sample files automatically:
 # Navigate to the ubn_checker directory
 cd ubn_checker
 
-# Run the test files script
+# Run the test files script (sample files, or your own)
 python test_files.py
+python test_files.py path/to/log.adi path/to/ubn-report.txt
 ```
 
 ## Usage Guide
 
-1. **Start the application** using one of the methods described above
-2. **Load an ADIF file** using the "Open ADIF File" menu option (File → Open ADIF File)
-3. **Load a UBN file** using the "Open UBN File" menu option (File → Open UBN File)
-4. **View the results** in the various tabs:
-   - **Summary** tab shows overall statistics from the UBN file
-   - **Operator Stats** tab shows error breakdown by operator
-   - **QSOs** tab shows individual QSO details from your log
-   - **Visualization** tab shows charts and graphs
-   - **🆕 AI Error Analysis** tab shows intelligent error analysis with recommendations
-
-### AI Error Analysis Tab
-
-The AI Error Analysis feature provides intelligent insights into operator performance:
-
-- **Summary Dashboard**: Quick overview showing total operators, errors, and average error rate
-- **Operator Analysis Table**: Detailed breakdown with:
-  - Error counts and rates (color-coded by severity)
-  - Dominant error type identification
-  - Severity levels (Excellent, Good, Moderate, High, Critical)
-  - Personalized recommendations for improvement
-- **Error Distribution Chart**: Visual representation of error types across all operators
-
-**Quick Start**: See [AI Quick Start Guide](docs/AI_QUICK_START.md) for details.
-**Full Documentation**: See [AI Error Analysis Guide](docs/ai_error_analysis_guide.md) for comprehensive information.
+1. **Start the application** (the exe, or one of the methods above).
+2. **Load your ADIF log**: File → Open ADIF… (Ctrl+O), or drop the file on the window.
+3. **Load the UBN report**: File → Open UBN… (Ctrl+U), or drop the `.txt` file on the window.
+4. **Review the results** in the tabs:
+   - **Summary**: score, error rate, errors by type, key findings and the error rate per operator
+   - **Operators**: ranked operator table
+   - **Bands**: error rate heatmap by operator and band
+   - **Errors**: every error, with filters by operator, type and band
+   - **Lost Mults**: multipliers lost because of errors
+   - **Run vs Inband**: shown only when the log records the station
+   - **Timeline**: error rate over the contest
+   - **Insights**: findings and per-operator suggestions
+5. **Export** a PDF report (Ctrl+P), or an Excel or CSV file from "More exports".
 
 ## Troubleshooting
 
@@ -140,14 +133,16 @@ This error occurs when trying to run a script directly that uses relative import
 
 ## Building an Executable
 
-You can build a standalone executable using PyInstaller:
+Build the standalone executable with PyInstaller from a clean virtual environment that has only the app's dependencies. If PySide6 or PyQt5 are installed in the same environment, PyInstaller can bundle their Qt DLLs instead of PyQt6's and the exe fails to start.
 
 ```
-# From the project root directory
-pyinstaller main.spec
+# From the project root directory (Windows)
+python -m venv .venv-build
+.venv-build\Scripts\pip install -r requirements-build.txt
+.venv-build\Scripts\python -m PyInstaller --noconfirm main.spec
 ```
 
-The executable will be created in the `dist` directory.
+The executable is created as `dist/UBN-Checker.exe`. The version shown in its file properties comes from `version_info.txt`; keep it in step with `ubn_checker/app/version.py`.
 
 ## Contributing
 

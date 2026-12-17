@@ -12,6 +12,7 @@ Author: LW5HR
 
 import sys
 import os
+from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication
 
 # Add parent directory to path for debug imports
@@ -42,6 +43,12 @@ except ImportError:
 # Initialize logger
 logger = get_debug_logger()
 
+
+def resource_path(name):
+    """Path of a file in ubn_checker/resources, also inside the PyInstaller bundle."""
+    base = getattr(sys, "_MEIPASS", None) or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, "resources", name)
+
 @debug_method()
 def main():
     """
@@ -69,6 +76,13 @@ def main():
         logger.debug("Creating QApplication...")
         # Create the application
         app = QApplication(sys.argv)
+        from app.version import APP_NAME, __version__
+        app.setApplicationName(APP_NAME)
+        app.setApplicationVersion(__version__)
+        app.setOrganizationName("LW5HR")
+        icon_file = resource_path("ubn_checker.ico")
+        if os.path.exists(icon_file):
+            app.setWindowIcon(QIcon(icon_file))
         
         logger.debug("Importing MainWindow...")
         # Import and create the main window

@@ -3,9 +3,9 @@
 
 a = Analysis(
     ['ubn_checker\\app\\main.py'],
-    pathex=[],
+    pathex=['ubn_checker'],
     binaries=[],
-    datas=[],
+    datas=[('ubn_checker\\resources\\ubn_checker.ico', 'resources')],
     hiddenimports=[
         'PyQt6.QtCore',
         'PyQt6.QtGui',
@@ -21,7 +21,20 @@ a = Analysis(
         'PyQt5.QtGui',
         'PyQt5.QtWidgets',
         'tkinter',
-        'matplotlib.backends._backend_tk'
+        'matplotlib.backends._backend_tk',
+        # Installed in the dev venv but not used by the app: keep them out of the exe.
+        'PySide6',
+        'PySide2',
+        'scipy',
+        'pyarrow',
+        'plotly',
+        'IPython',
+        'jedi',
+        'parso',
+        'zmq',
+        'pytest',
+        'psycopg2',
+        'notebook',
     ],
     noarchive=False,
 )
@@ -46,4 +59,6 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon='ubn_checker\\resources\\ubn_checker.ico',
+    version='version_info.txt',
 )

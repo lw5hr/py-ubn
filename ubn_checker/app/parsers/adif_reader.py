@@ -82,8 +82,13 @@ class AdifReader:
         Args:
             qso: The QSO to check
         """
-        for existing_qso in self.list:
-            if (existing_qso.band and qso.call.upper() == existing_qso.call.upper() and 
-                    qso.band != existing_qso.band):
+        # Index by call so each QSO is compared only with QSOs of the same call
+        # (a full scan of self.list is O(n^2) and took seconds on big logs).
+        if not hasattr(self, "_by_call"):
+            self._by_call = {}
+        same_call = self._by_call.setdefault(qso.call.upper(), [])
+        for existing_qso in same_call:
+            if existing_qso is not qso and existing_qso.band and qso.band != existing_qso.band:
                 existing_qso.add_worked_also(qso)
                 qso.add_worked_also(existing_qso)
+        same_call.append(qso)
