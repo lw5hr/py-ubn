@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build output (PyInstaller)
+build/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Contest data at the repo root: logs, UBN reports, exports.
+# Contains other stations' callsigns; the repo is public.
+# (Sample files under ubn_checker/ are not affected.)
+/*.adi
+/*.ADI
+/*.txt
+!/requirements.txt
+/*.csv
+/*.xlsx
+/*.pdf
+
+# Editor-specific files
+.idea/copilot*
+.idea/workspace.xml
+.vscode/settings.json
