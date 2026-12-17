@@ -205,7 +205,7 @@ Session = sessionmaker(bind=engine)
 
 ```python
 import unittest
-from app.utils.ubn_reader import UbnReader
+from app.parsers.ubn_reader import UbnReader
 from app.models.qso import Qso
 
 class TestUbnReader(unittest.TestCase):
