@@ -40,19 +40,19 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 
+# One folder (onedir) instead of one file: a one-file exe unpacks itself to a
+# temp folder at every start, which antivirus heuristics often flag.
+# UPX is off for the same reason.
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
     [],
+    exclude_binaries=True,
     name='UBN-Checker',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
-    upx_exclude=[],
-    runtime_tmpdir=None,
+    upx=False,
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
@@ -61,4 +61,14 @@ exe = EXE(
     entitlements_file=None,
     icon='ubn_checker\\resources\\ubn_checker.ico',
     version='version_info.txt',
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    name='UBN-Checker',
 )

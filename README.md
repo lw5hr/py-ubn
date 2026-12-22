@@ -31,7 +31,7 @@ Contest organizers provide UBN reports to help operators improve their accuracy.
 
 ## Download
 
-Windows users can download `UBN-Checker.exe` from the [Releases](https://github.com/lw5hr/py-ubn/releases) page. It runs without installing Python.
+Windows users can download `UBN-Checker-<version>-windows.zip` from the [Releases](https://github.com/lw5hr/py-ubn/releases) page. Extract the zip and run `UBN-Checker.exe` inside the `UBN-Checker` folder; keep the `_internal` folder next to it. It runs without installing Python.
 
 ## Requirements
 
@@ -133,16 +133,19 @@ This error occurs when trying to run a script directly that uses relative import
 
 ## Building an Executable
 
-Build the standalone executable with PyInstaller from a clean virtual environment that has only the app's dependencies. If PySide6 or PyQt5 are installed in the same environment, PyInstaller can bundle their Qt DLLs instead of PyQt6's and the exe fails to start.
+Build the app with PyInstaller from a clean virtual environment that has only the app's dependencies. If PySide6 or PyQt5 are installed in the same environment, PyInstaller can bundle their Qt DLLs instead of PyQt6's and the exe fails to start.
+
+PyInstaller is installed from source so that its bootloader is compiled on your machine. The stock bootloader is the same in every PyInstaller app, malware included, and antivirus programs (McAfee among them) quarantined the exe built with it. This needs a C compiler: Visual Studio Build Tools with the "Desktop development with C++" workload.
 
 ```
-# From the project root directory (Windows)
+# From the project root directory (Windows, PowerShell)
 python -m venv .venv-build
+$env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
 .venv-build\Scripts\pip install -r requirements-build.txt
 .venv-build\Scripts\python -m PyInstaller --noconfirm main.spec
 ```
 
-The executable is created as `dist/UBN-Checker.exe`. The version shown in its file properties comes from `version_info.txt`; keep it in step with `ubn_checker/app/version.py`.
+The app is created as a folder, `dist/UBN-Checker/`, with `UBN-Checker.exe` and an `_internal` folder. Zip that folder to publish it. A single-file exe is not used: it unpacks itself to a temp folder at every start, which antivirus programs also flag. The version shown in its file properties comes from `version_info.txt`; keep it in step with `ubn_checker/app/version.py`.
 
 ## Contributing
 
