@@ -6,6 +6,8 @@ A tool for analyzing UBN (Unique, Bad, NIL) files from amateur radio contests an
 ![Python](https://img.shields.io/badge/Python-3.8%2B-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+![UBN Checker summary: score, error rate, errors by type, key findings and error rate per operator](docs/images/summary.png)
+
 ## What is UBN?
 
 In amateur radio contesting, UBN stands for:
@@ -28,6 +30,22 @@ Contest organizers provide UBN reports to help operators improve their accuracy.
 - **Insights**: key findings and suggestions per operator (main error type, weakest band, how calls were busted). They come from fixed rules that compare each operator with the team, not from AI
 - **Exports**: PDF report, Excel workbook and CSV
 - **Light and dark theme**: follows Windows, or choose one in View → Theme
+
+## Screenshots
+
+The screenshots and the sample report use made-up data: station N0CALL, operators ALFA to FOXTROT and generated calls.
+
+**Bands**: error rate by operator and band, here in the dark theme.
+
+![Bands tab in the dark theme: heatmap of the error rate by operator and band](docs/images/bands-dark.png)
+
+**Insights**: key findings and suggestions per operator.
+
+![Insights tab: key findings and per-operator suggestions](docs/images/insights.png)
+
+**PDF report**: first page of the [sample report](docs/sample-report.pdf).
+
+<img src="docs/images/pdf-report.png" alt="First page of the PDF report: score, error rate, key findings and errors by type" width="600">
 
 ## Download
 
@@ -146,6 +164,10 @@ $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
 ```
 
 The app is created as a folder, `dist/UBN-Checker/`, with `UBN-Checker.exe` and an `_internal` folder. Zip that folder to publish it. A single-file exe is not used: it unpacks itself to a temp folder at every start, which antivirus programs also flag. The version shown in its file properties comes from `version_info.txt`; keep it in step with `ubn_checker/app/version.py`.
+
+### Updating the screenshots
+
+`python tools/make_readme_images.py` regenerates the images in `docs/images/` and `docs/sample-report.pdf` from made-up data (fixed random seed). The PDF preview image needs PyMuPDF (`pip install pymupdf`).
 
 ## Contributing
 

@@ -800,6 +800,7 @@ class MainWindowUI:
         while self.heat_legend.count():
             w = self.heat_legend.takeAt(0).widget()
             if w:
+                w.hide()  # out of the layout but still painted until deleted
                 w.deleteLater()
         bins = chart_t.seq_bins
         labels = ["< 1%"] + [f"{x}–{y}%" for x, y in zip(bins, bins[1:])] + [f"≥ {bins[-1]}%"]
